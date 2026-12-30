@@ -14,18 +14,26 @@
     <link rel="stylesheet" href="@Assets["app.css"]" />
     <link rel="stylesheet" href="@Assets["Factus.Client.styles.css"]" />
     <ImportMap />
-    <HeadOutlet @rendermode="_mode" />
+    <HeadOutlet @rendermode="Mode" />
 </head>
 
 <body>
-    <Routes @rendermode="_mode" />
+    <Routes @rendermode="Mode" />
     <script src="@Assets["app.js"]"></script>
-    <script src="_framework/blazor.web.js"></script>
+    @if (Mode is not null)
+    {
+        <script src="_framework/blazor.web.js"></script>
+    }
 </body>
 
 </html>
 
 @code {
     // Sin prerender: la sesión vive en el circuito y se perdería entre las dos pasadas.
-    private static readonly InteractiveServerRenderMode _mode = new(prerender: false);
+    private static readonly InteractiveServerRenderMode Interactive = new(prerender: false);
+
+    [CascadingParameter] private HttpContext HttpContext { get; set; } = null!;
+
+    // La página de inicio es estática; el ambiente de pruebas es interactivo.
+    private IComponentRenderMode? Mode => HttpContext.AcceptsInteractiveRouting() ? Interactive : null;
 }
