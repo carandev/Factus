@@ -13,6 +13,8 @@ public class FactusClientFactoryTests
     /// <summary>Servidor falso: entrega un token por usuario y registra con cuál llega cada petición.</summary>
     private sealed class Server : HttpMessageHandler
     {
+        public TimeSpan Delay { get; init; } = TimeSpan.FromMilliseconds(20);
+
         public ConcurrentQueue<string> Logins { get; } = [];
         public ConcurrentQueue<(string Host, string? Token)> Calls { get; } = [];
 
@@ -29,7 +31,7 @@ public class FactusClientFactoryTests
                 fields[part.Headers.ContentDisposition!.Name!.Trim('"')] = await part.ReadAsStringAsync(cancellationToken);
 
             Logins.Enqueue(fields["username"]);
-            await Task.Delay(20, cancellationToken);
+            await Task.Delay(Delay, cancellationToken);
 
             return fields["password"] == "mala"
                 ? Json(HttpStatusCode.Unauthorized, """{"error":"invalid_grant","message":"Credenciales inválidas"}""")
@@ -164,10 +166,10 @@ public class FactusClientFactoryTests
     [Fact]
     public async Task HttpClientConfiguration_AppliesToSdkClients()
     {
-        var server = new Server();
+        var server = new Server { Delay = Timeout.InfiniteTimeSpan };
         using var provider = Build(server, services => services
             .AddHttpClient(ServiceCollectionExtensions.HttpClientName)
-            .ConfigureHttpClient(http => http.Timeout = TimeSpan.FromMilliseconds(1)));
+            .ConfigureHttpClient(http => http.Timeout = TimeSpan.FromMilliseconds(50)));
 
         await Assert.ThrowsAnyAsync<OperationCanceledException>(
             () => provider.GetRequiredService<IFactusClientFactory>().Create(Account("ana")).Company.GetCompanyAsync());
