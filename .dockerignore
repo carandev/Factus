@@ -1,0 +1,9 @@
+**/bin
+**/obj
+.git
+.github
+.vs
+.agents
+.atl
+.codegraph
+Factus.SDK.Tests

@@ -1,0 +1,70 @@
+@inject FactusSession Session
+
+<PageTitle>Conectar · Factus SDK</PageTitle>
+
+<AuthLayout Title="Conecta tu cuenta de Factus" Subtitle="Usa las credenciales de API de tu ambiente de pruebas.">
+    <Brand><span class="app-brand">Factus SDK</span></Brand>
+    <ChildContent>
+        <form class="stack" @onsubmit="ConnectAsync" autocomplete="off">
+            <TextInput Label="Client ID" @bind-Value="_credentials.ClientId" Required="true" autofocus />
+            <TextInput Label="Client Secret" Type="password" @bind-Value="_credentials.ClientSecret" Required="true" />
+            <TextInput Label="Usuario" @bind-Value="_credentials.Username" Required="true" autocomplete="username" />
+            <TextInput Label="Contraseña" Type="password" @bind-Value="_credentials.Password" Required="true" autocomplete="current-password" />
+            <Checkbox @bind-Value="_remember">Recordar en esta pestaña al recargar</Checkbox>
+            @if (_error is not null)
+            {
+                <Alert Tone="AlertTone.Danger" Title="No se pudo conectar">@_error</Alert>
+            }
+            <Button Type="submit" Loading="_connecting">Conectar</Button>
+        </form>
+        <div class="stack app-intro">
+            <p>Factus.SDK es una librería de .NET, gratuita y de código abierto, para emitir documentos electrónicos con la API de Factus. Aquí puedes probarla sin escribir código.</p>
+            <p>Usa solo credenciales de sandbox. Pasan por este servidor para llamar a Factus y no se guardan en él. Si eliges recordarlas, quedan cifradas en esta pestaña.</p>
+            <p>Proyecto independiente: no está afiliado a Factus. <a href="https://github.com/carandev/Factus" target="_blank" rel="noopener">Código y documentación</a></p>
+        </div>
+    </ChildContent>
+    <Footer>
+        <EnvironmentBadge /> <span class="muted">@Session.BaseUrl</span>
+    </Footer>
+</AuthLayout>
+
+@code {
+    private readonly FactusCredentials _credentials = new();
+    private bool _remember;
+    private bool _connecting;
+    private string? _error;
+
+    private async Task ConnectAsync()
+    {
+        if (_connecting)
+            return;
+
+        if (!_credentials.IsComplete)
+        {
+            _error = "Completa los cuatro campos.";
+            return;
+        }
+
+        _connecting = true;
+        _error = null;
+
+        try
+        {
+            await Session.ConnectAsync(_credentials, _remember);
+        }
+        catch (HttpRequestException ex)
+        {
+            _error = ex is FactusAuthenticationException { StatusCode: System.Net.HttpStatusCode.Unauthorized or System.Net.HttpStatusCode.BadRequest }
+                ? "Factus rechazó las credenciales. Revísalas y vuelve a intentar."
+                : ex.Message;
+        }
+        catch (Exception ex) when (ex is JsonException or InvalidOperationException or TaskCanceledException)
+        {
+            _error = ex.Message;
+        }
+        finally
+        {
+            _connecting = false;
+        }
+    }
+}

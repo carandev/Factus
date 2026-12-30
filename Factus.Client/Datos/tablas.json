@@ -1,0 +1,1026 @@
+{
+ "Códigos de tipos de documentos para la factura": [
+  {
+   "code": "01",
+   "name": "Factura electrónica de venta"
+  },
+  {
+   "code": "02",
+   "name": "Factura electrónica de venta - exportación"
+  },
+  {
+   "code": "03",
+   "name": "Instrumento electrónico de transmisión - tipo 03"
+  }
+ ],
+ "Códigos de tipos de operación": [
+  {
+   "code": "10",
+   "name": "Estándar"
+  },
+  {
+   "code": "11",
+   "name": "Mandatos"
+  },
+  {
+   "code": "12",
+   "name": "Transporte de carga"
+  },
+  {
+   "code": "SS-CUFE",
+   "name": "Sector Salud - CUFE"
+  },
+  {
+   "code": "SS-Reporte",
+   "name": "Sector Salud - Reporte"
+  },
+  {
+   "code": "SS-SinAporte",
+   "name": "Sector Salud - Sin Aporte"
+  },
+  {
+   "code": "SS-Recaudo",
+   "name": "Sector Salud - Recaudo de cuotas moderadoras o copagos"
+  }
+ ],
+ "Códigos de corrección (notas crédito)": [
+  {
+   "code": "1",
+   "name": "Devolución parcial de los bienes y/o no aceptación parcial del servicio"
+  },
+  {
+   "code": "2",
+   "name": "Anulación de factura electrónica"
+  },
+  {
+   "code": "3",
+   "name": "Rebaja o descuento parcial o total"
+  },
+  {
+   "code": "4",
+   "name": "Ajuste de precio"
+  },
+  {
+   "code": "5",
+   "name": "Descuento comercial por pronto pago"
+  },
+  {
+   "code": "6",
+   "name": "Descuento comercial por volumen de ventas"
+  }
+ ],
+ "Códigos de tipos de operación (notas crédito)": [
+  {
+   "code": "20",
+   "name": "Nota Crédito que referencia una factura electrónica"
+  },
+  {
+   "code": "22",
+   "name": "Nota Crédito sin referencia a una factura electrónica"
+  }
+ ],
+ "Códigos de corrección (notas débito)": [
+  {
+   "code": "1",
+   "name": "Intereses"
+  },
+  {
+   "code": "2",
+   "name": "Gastos por cobrar"
+  },
+  {
+   "code": "3",
+   "name": "Cambio del valor"
+  },
+  {
+   "code": "4",
+   "name": "Otros"
+  }
+ ],
+ "Códigos de tipos de operación (notas débito)": [
+  {
+   "code": "30",
+   "name": "Nota Débito que referencia una factura electrónica"
+  },
+  {
+   "code": "32",
+   "name": "Nota Débito sin referencia a una factura electrónica"
+  }
+ ],
+ "Códigos de estándar de identificación del producto": [
+  {
+   "code": "999",
+   "name": "Estándar de adopción del contribuyente"
+  },
+  {
+   "code": "001",
+   "name": "UNSPSC"
+  },
+  {
+   "code": "020",
+   "name": "Partida Arancelaria"
+  },
+  {
+   "code": "010",
+   "name": "GTIN"
+  }
+ ],
+ "Códigos de conceptos de reclamo": [
+  {
+   "code": "01",
+   "name": "Documento con inconsistencias"
+  },
+  {
+   "code": "02",
+   "name": "Mercancía no entregada totalmente"
+  },
+  {
+   "code": "03",
+   "name": "Mercancía no entregada parcialmente"
+  },
+  {
+   "code": "04",
+   "name": "Servicio no prestado"
+  }
+ ],
+ "Códigos de eventos": [
+  {
+   "code": "030",
+   "name": "Acuse de recibo de Factura Electrónica de Venta"
+  },
+  {
+   "code": "031",
+   "name": "Reclamo de la Factura Electrónica de Venta"
+  },
+  {
+   "code": "032",
+   "name": "Recibo del bien y/o prestación del servicio"
+  },
+  {
+   "code": "033",
+   "name": "Aceptación expresa"
+  },
+  {
+   "code": "034",
+   "name": "Aceptación tácita"
+  }
+ ],
+ "Códigos de tipos de documentos de identidad": [
+  {
+   "code": "11",
+   "name": "Registro civil"
+  },
+  {
+   "code": "12",
+   "name": "Tarjeta de identidad"
+  },
+  {
+   "code": "13",
+   "name": "Cédula de ciudadanía"
+  },
+  {
+   "code": "21",
+   "name": "Tarjeta de extranjería"
+  },
+  {
+   "code": "22",
+   "name": "Cédula de extranjería"
+  },
+  {
+   "code": "31",
+   "name": "NIT"
+  },
+  {
+   "code": "41",
+   "name": "Pasaporte"
+  },
+  {
+   "code": "42",
+   "name": "Documento de identificación extranjero"
+  },
+  {
+   "code": "47",
+   "name": "PEP"
+  },
+  {
+   "code": "48",
+   "name": "PPT (Permiso Protección Temporal)"
+  },
+  {
+   "code": "50",
+   "name": "NIT otro país"
+  },
+  {
+   "code": "91",
+   "name": "NUIP"
+  }
+ ],
+ "Códigos de tributos clientes": [
+  {
+   "code": "01",
+   "name": "IVA"
+  },
+  {
+   "code": "ZZ",
+   "name": "No aplica"
+  }
+ ],
+ "Códigos de impuestos": [
+  {
+   "code": "01",
+   "name": "IVA - Impuesto sobre la Ventas"
+  },
+  {
+   "code": "04",
+   "name": "INC - Impuesto Nacional al Consumo"
+  },
+  {
+   "code": "35",
+   "name": "ICUI - Impuesto a los productos comestibles ultraprocesados industrialmente y/o con alto contenido de azúcares añadidos, sodio o grasas saturadas"
+  }
+ ],
+ "Códigos de retenciones": [
+  {
+   "code": "05",
+   "name": "ReteIVA - Retención sobre el IVA"
+  },
+  {
+   "code": "06",
+   "name": "ReteRenta - Retención sobre renta"
+  }
+ ],
+ "Códigos para precios de referencia (Muestras Comerciales)": [
+  {
+   "code": "01",
+   "name": "Valor Comercial. Precio al que normalmente se vendería el bien a un cliente; es la base que la DIAN exige para liquidar el IVA del retiro (art. 458 E.T.)"
+  },
+  {
+   "code": "02",
+   "name": "Valor en Inventarios. Costo registrado contablemente para el bien en el inventario de la empresa"
+  },
+  {
+   "code": "03",
+   "name": "Otro Valor. Cualquier otro valor de referencia que no corresponda a los dos anteriores (por ejemplo, un avalúo o estimación particular)"
+  }
+ ],
+ "Código de tipos de organizaciones": [
+  {
+   "code": "1",
+   "name": "Persona Jurídica"
+  },
+  {
+   "code": "2",
+   "name": "Persona Natural"
+  }
+ ],
+ "Códigos de métodos de pago": [
+  {
+   "code": "10",
+   "name": "Efectivo"
+  },
+  {
+   "code": "42",
+   "name": "Consignación"
+  },
+  {
+   "code": "20",
+   "name": "Cheque"
+  },
+  {
+   "code": "47",
+   "name": "Transferencia"
+  },
+  {
+   "code": "71",
+   "name": "Bonos"
+  },
+  {
+   "code": "72",
+   "name": "Vales"
+  },
+  {
+   "code": "1",
+   "name": "Medio de pago no definido"
+  },
+  {
+   "code": "49",
+   "name": "Tarjeta Débito"
+  },
+  {
+   "code": "48",
+   "name": "Tarjeta Crédito"
+  },
+  {
+   "code": "ZZZ",
+   "name": "Otro"
+  }
+ ],
+ "Códigos de formas de pago": [
+  {
+   "code": "1",
+   "name": "Pago de contado"
+  },
+  {
+   "code": "2",
+   "name": "Pago a crédito"
+  }
+ ],
+ "Códigos de tipos de documento para los rangos de numeración": [
+  {
+   "code": "21",
+   "name": "Factura de Venta"
+  },
+  {
+   "code": "22",
+   "name": "Nota Crédito"
+  },
+  {
+   "code": "23",
+   "name": "Nota Débito"
+  },
+  {
+   "code": "24",
+   "name": "Documento Soporte"
+  },
+  {
+   "code": "25",
+   "name": "Nota de Ajuste Documento Soporte"
+  },
+  {
+   "code": "30",
+   "name": "Factura de talonario y de papel"
+  }
+ ],
+ "Códigos de tipos de documento para los rangos de numeración nómina": [
+  {
+   "code": "26",
+   "name": "Nómina Electrónica"
+  },
+  {
+   "code": "27",
+   "name": "Nota de ajuste Nómina Electrónica"
+  }
+ ],
+ "Códigos de tipos de documentos de identidad para Documentos Soporte y Notas de ajuste": [
+  {
+   "code": "21",
+   "name": "Tarjeta de extranjería"
+  },
+  {
+   "code": "22",
+   "name": "Cédula de extranjería"
+  },
+  {
+   "code": "31",
+   "name": "NIT"
+  },
+  {
+   "code": "41",
+   "name": "Pasaporte"
+  },
+  {
+   "code": "42",
+   "name": "Documento de identificación extranjero"
+  },
+  {
+   "code": "47",
+   "name": "PEP"
+  },
+  {
+   "code": "50",
+   "name": "NIT otro país"
+  }
+ ],
+ "Motivos para la generación de Notas de Ajuste": [
+  {
+   "code": "1",
+   "name": "Devolución parcial de los bienes y/o no aceptación parcial del servicio"
+  },
+  {
+   "code": "2",
+   "name": "Anulación del documento soporte en adquisiciones efectuadas a sujetos no obligados a expedir factura de venta o documento equivalente"
+  },
+  {
+   "code": "3",
+   "name": "Rebaja o descuento parcial o total"
+  },
+  {
+   "code": "4",
+   "name": "Ajuste de precio"
+  },
+  {
+   "code": "5",
+   "name": "Otros"
+  }
+ ],
+ "Códigos de los recargos y descuentos": [
+  {
+   "code": "03",
+   "name": "Recargo condicionado"
+  }
+ ],
+ "Responsabilidades fiscales": [
+  {
+   "code": "O-13",
+   "name": "Gran contribuyente"
+  },
+  {
+   "code": "O-15",
+   "name": "Autorretenedor"
+  },
+  {
+   "code": "O-23",
+   "name": "Agente de retención de IVA"
+  },
+  {
+   "code": "O-47",
+   "name": "Régimen simple de tributación"
+  },
+  {
+   "code": "R-99-PN",
+   "name": "No responsable"
+  }
+ ],
+ "Planes de cobertura en salud": [
+  {
+   "code": "01",
+   "name": "Plan de beneficios en salud financiado con UPC"
+  },
+  {
+   "code": "02",
+   "name": "Presupuesto máximo"
+  },
+  {
+   "code": "03",
+   "name": "Prima EPS / EOC, no asegurados SOAT"
+  },
+  {
+   "code": "04",
+   "name": "Cobertura Póliza SOAT"
+  },
+  {
+   "code": "05",
+   "name": "Cobertura ARL"
+  },
+  {
+   "code": "06",
+   "name": "Cobertura ADRES"
+  },
+  {
+   "code": "07",
+   "name": "Cobertura Salud Pública"
+  },
+  {
+   "code": "08",
+   "name": "Cobertura entidad territorial, recursos de oferta"
+  },
+  {
+   "code": "09",
+   "name": "Urgencias población migrante"
+  },
+  {
+   "code": "10",
+   "name": "Plan complementario en salud"
+  },
+  {
+   "code": "11",
+   "name": "Plan medicina prepagada"
+  },
+  {
+   "code": "12",
+   "name": "Otras pólizas en salud"
+  },
+  {
+   "code": "13",
+   "name": "Cobertura Régimen Especial o Excepción"
+  },
+  {
+   "code": "14",
+   "name": "Cobertura Fondo Nacional de Salud de las Personas Privadas de la Libertad"
+  },
+  {
+   "code": "15",
+   "name": "Particular"
+  },
+  {
+   "code": "16",
+   "name": "Plan de beneficios en salud financiado con UPC régimen contributivo"
+  },
+  {
+   "code": "17",
+   "name": "Plan de beneficios en salud financiado con UPC régimen subsidiado"
+  },
+  {
+   "code": "18",
+   "name": "Atención por plan de choque afiliado régimen contributivo"
+  },
+  {
+   "code": "19",
+   "name": "Atención por plan de choque afiliado régimen subsidiado"
+  },
+  {
+   "code": "20",
+   "name": "Atención por plan de choque - Presupuestos máximos"
+  }
+ ],
+ "Documentos de identificacion para sector salud": [
+  {
+   "code": "CC",
+   "name": "Cédula de ciudadanía"
+  },
+  {
+   "code": "CE",
+   "name": "Cédula de extranjería"
+  },
+  {
+   "code": "CD",
+   "name": "Carné diplomático"
+  },
+  {
+   "code": "PA",
+   "name": "Pasaporte"
+  },
+  {
+   "code": "SC",
+   "name": "Salvoconducto"
+  },
+  {
+   "code": "PE",
+   "name": "Permiso especial de permanencia"
+  },
+  {
+   "code": "RC",
+   "name": "Registro civil de nacimiento"
+  },
+  {
+   "code": "TI",
+   "name": "Tarjeta de identidad"
+  },
+  {
+   "code": "CN",
+   "name": "Certificado de nacido vivo"
+  },
+  {
+   "code": "AS",
+   "name": "Adulto sin identificar"
+  },
+  {
+   "code": "MS",
+   "name": "Menor sin identificar"
+  },
+  {
+   "code": "DE",
+   "name": "Documento extranjero"
+  },
+  {
+   "code": "SI",
+   "name": "Sin identificación"
+  },
+  {
+   "code": "PT",
+   "name": "Permiso por protección temporal"
+  }
+ ],
+ "Metodos de pago en salud": [
+  {
+   "code": "01",
+   "name": "Pago individual por caso / Conjunto integral de atenciones / Paquete / Canasta"
+  },
+  {
+   "code": "02",
+   "name": "Pago global prospectivo"
+  },
+  {
+   "code": "03",
+   "name": "Pago por capitación"
+  },
+  {
+   "code": "04",
+   "name": "Pago por evento"
+  }
+ ],
+ "Conceptos de anticipo o recaudo previo en salud": [
+  {
+   "code": "01",
+   "name": "Copago"
+  },
+  {
+   "code": "02",
+   "name": "Cuota moderadora"
+  },
+  {
+   "code": "03",
+   "name": "Pagos compartidos en planes voluntarios de salud"
+  },
+  {
+   "code": "04",
+   "name": "Anticipo"
+  },
+  {
+   "code": "05",
+   "name": "No aplica"
+  }
+ ],
+ "Causales de factura sin contrato": [
+  {
+   "code": "01",
+   "name": "Atención de urgencias"
+  },
+  {
+   "code": "02",
+   "name": "Atención a cargo de ADRES o de Aseguradora SOAT, Planes voluntarios de Salud"
+  },
+  {
+   "code": "03",
+   "name": "Atención en salud por fallos de tutela/órdenes judiciales"
+  },
+  {
+   "code": "04",
+   "name": "Atención en salud por Portabilidad o en los casos de asignación masiva de afiliados - artículo 2.5.3.4.7.9 del Decreto 780/2016"
+  },
+  {
+   "code": "05",
+   "name": "Atención en salud en casos excepcionales por cotizaciones o autorizaciones sin contrato adicionales excepcionales"
+  },
+  {
+   "code": "06",
+   "name": "Gestión recuperación de órganos para trasplante en cumplimiento ley estatutaria 1751 de 2015"
+  },
+  {
+   "code": "07",
+   "name": "Atención a pacientes particulares"
+  },
+  {
+   "code": "08",
+   "name": "Vacunación sin contrato"
+  },
+  {
+   "code": "09",
+   "name": "Plan de choque"
+  }
+ ],
+ "Códigos de periodos de nómina · nómina": [
+  {
+   "code": "1",
+   "name": "Semanal"
+  },
+  {
+   "code": "2",
+   "name": "Decenal"
+  },
+  {
+   "code": "3",
+   "name": "Catorcenal"
+  },
+  {
+   "code": "4",
+   "name": "Quincenal"
+  },
+  {
+   "code": "5",
+   "name": "Mensual"
+  },
+  {
+   "code": "6",
+   "name": "Otro"
+  }
+ ],
+ "Códigos de tipos de cuenta · nómina": [
+  {
+   "code": "1",
+   "name": "Nómina"
+  },
+  {
+   "code": "2",
+   "name": "Ahorros"
+  },
+  {
+   "code": "3",
+   "name": "Corriente"
+  }
+ ],
+ "Códigos de tipos de trabajador · nómina": [
+  {
+   "code": "01",
+   "name": "Dependiente"
+  },
+  {
+   "code": "02",
+   "name": "Servicio doméstico"
+  },
+  {
+   "code": "04",
+   "name": "Madre comunitaria"
+  },
+  {
+   "code": "12",
+   "name": "Aprendices del SENA en etapa lectiva"
+  },
+  {
+   "code": "18",
+   "name": "Funcionarios públicos sin tope máximo de IBC"
+  },
+  {
+   "code": "19",
+   "name": "Aprendices del SENA en etapa productiva"
+  },
+  {
+   "code": "21",
+   "name": "Estudiantes de posgrado en salud"
+  },
+  {
+   "code": "22",
+   "name": "Profesor de establecimiento particular"
+  },
+  {
+   "code": "23",
+   "name": "Estudiantes aportes solo riesgos laborales"
+  },
+  {
+   "code": "30",
+   "name": "Dependiente entidades o universidades públicas con régimen especial en salud"
+  },
+  {
+   "code": "31",
+   "name": "Cooperados o pre cooperativas de trabajo asociado"
+  },
+  {
+   "code": "47",
+   "name": "Trabajador dependiente de entidad beneficiaria del sistema general de participaciones - aportes patronales"
+  },
+  {
+   "code": "51",
+   "name": "Trabajador de tiempo parcial"
+  },
+  {
+   "code": "54",
+   "name": "Pre pensionado de entidad en liquidación"
+  },
+  {
+   "code": "56",
+   "name": "Pre pensionado con aporte voluntario a salud"
+  },
+  {
+   "code": "58",
+   "name": "Estudiantes de prácticas laborales en el sector público"
+  }
+ ],
+ "Códigos de subtipos de trabajadores · nómina": [
+  {
+   "code": "00",
+   "name": "No aplica"
+  },
+  {
+   "code": "01",
+   "name": "Dependiente pensionado por vejez activo"
+  }
+ ],
+ "Códigos de tipos de contratos · nómina": [
+  {
+   "code": "1",
+   "name": "Término fijo"
+  },
+  {
+   "code": "2",
+   "name": "Término indefinido"
+  },
+  {
+   "code": "3",
+   "name": "Término o labor"
+  },
+  {
+   "code": "4",
+   "name": "Aprendizaje"
+  },
+  {
+   "code": "5",
+   "name": "Prácticas o Pasantías"
+  }
+ ],
+ "Códigos de tipos de cesantías · nómina": [
+  {
+   "code": "1",
+   "name": "Cesantías"
+  },
+  {
+   "code": "2",
+   "name": "Intereses a cesantías"
+  }
+ ],
+ "Códigos de tipos de primas · nómina": [
+  {
+   "code": "1",
+   "name": "Primas"
+  },
+  {
+   "code": "2",
+   "name": "Primas no salariales"
+  }
+ ],
+ "Códigos de tipos de bonificaciones · nómina": [
+  {
+   "code": "1",
+   "name": "Bonificación"
+  },
+  {
+   "code": "2",
+   "name": "Bonificación no salarial"
+  }
+ ],
+ "Códigos de tipos de bonosEPCTV · nómina": [
+  {
+   "code": "1",
+   "name": "Pago salarial"
+  },
+  {
+   "code": "2",
+   "name": "Pago no salarial"
+  },
+  {
+   "code": "3",
+   "name": "Pago alimentación salarial"
+  },
+  {
+   "code": "4",
+   "name": "Pago alimentación no salarial"
+  }
+ ],
+ "Códigos de tipos de auxilios de transporte · nómina": [
+  {
+   "code": "1",
+   "name": "Auxilio transporte"
+  },
+  {
+   "code": "2",
+   "name": "Viático manutención de alojamiento salarial"
+  },
+  {
+   "code": "3",
+   "name": "Viático manutención de alojamiento no salarial"
+  }
+ ],
+ "Códigos de tipos de compensaciones · nómina": [
+  {
+   "code": "1",
+   "name": "Compensaciones ordinarias"
+  },
+  {
+   "code": "2",
+   "name": "Compensaciones extraordinarias"
+  }
+ ],
+ "Códigos de tipos de conceptos · nómina": [
+  {
+   "code": "1",
+   "name": "Otro concepto salarial"
+  },
+  {
+   "code": "2",
+   "name": "Otro concepto no salarial"
+  }
+ ],
+ "Códigos de tipos de licencia · nómina": [
+  {
+   "code": "1",
+   "name": "Licencia de maternidad o paternidad"
+  },
+  {
+   "code": "2",
+   "name": "Licencia remunerada"
+  },
+  {
+   "code": "3",
+   "name": "Licencia no remunerada"
+  }
+ ],
+ "Códigos de tipos de vacaciones · nómina": [
+  {
+   "code": "1",
+   "name": "Vacaciones comunes"
+  },
+  {
+   "code": "2",
+   "name": "Vacaciones compensadas"
+  }
+ ],
+ "Códigos de tipos de incapacidades · nómina": [
+  {
+   "code": "1",
+   "name": "Incapacidad común"
+  },
+  {
+   "code": "2",
+   "name": "Incapacidad profesional"
+  },
+  {
+   "code": "3",
+   "name": "Incapacidad laboral"
+  }
+ ],
+ "Códigos de tipos de auxilio · nómina": [
+  {
+   "code": "1",
+   "name": "Auxilio salarial"
+  },
+  {
+   "code": "2",
+   "name": "Auxilio no salarial"
+  }
+ ],
+ "Códigos de tipos de horas extra o recargos · nómina": [
+  {
+   "code": "1",
+   "name": "Hora extra diurna"
+  },
+  {
+   "code": "2",
+   "name": "Hora extra nocturna"
+  },
+  {
+   "code": "3",
+   "name": "Hora recargo nocturno"
+  },
+  {
+   "code": "4",
+   "name": "Hora extra diurna dominical y festivos"
+  },
+  {
+   "code": "5",
+   "name": "Hora recargo diurno dominical y festivos"
+  },
+  {
+   "code": "6",
+   "name": "Hora extra nocturna dominical y festivos"
+  },
+  {
+   "code": "7",
+   "name": "Hora recargo nocturno dominical y festivos"
+  }
+ ],
+ "Códigos de tipos de fondos de seguridad pensional · nómina": [
+  {
+   "code": "1",
+   "name": "Deducción de solidaridad pensional"
+  },
+  {
+   "code": "2",
+   "name": "Deducción de subsistencia"
+  }
+ ],
+ "Códigos de tipos de sanciones · nómina": [
+  {
+   "code": "1",
+   "name": "Sanción pública"
+  },
+  {
+   "code": "2",
+   "name": "Sanción privada"
+  }
+ ],
+ "Códigos de tipos de identificación para nómina · nómina": [
+  {
+   "code": "11",
+   "name": "Registro civil"
+  },
+  {
+   "code": "12",
+   "name": "Tarjeta de identidad"
+  },
+  {
+   "code": "13",
+   "name": "Cédula de ciudadanía"
+  },
+  {
+   "code": "21",
+   "name": "Tarjeta de extranjería"
+  },
+  {
+   "code": "22",
+   "name": "Cédula de extranjería"
+  },
+  {
+   "code": "31",
+   "name": "NIT"
+  },
+  {
+   "code": "41",
+   "name": "Pasaporte"
+  },
+  {
+   "code": "42",
+   "name": "Documento de identificación extranjero"
+  },
+  {
+   "code": "47",
+   "name": "PEP"
+  },
+  {
+   "code": "50",
+   "name": "NIT otro país"
+  },
+  {
+   "code": "91",
+   "name": "NUIP"
+  }
+ ]
+}

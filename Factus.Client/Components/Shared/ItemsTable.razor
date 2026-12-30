@@ -1,0 +1,78 @@
+@if (_isTable)
+{
+    @if (Hidden > 0)
+    {
+        <div class="table-options">
+            <Checkbox @bind-Value="_showAll">Ver todas las columnas (@(_columns.Length))</Checkbox>
+        </div>
+    }
+    <DataTable TItem="object" Items="_items" EmptyMessage="No hay resultados." Stacked="TableStackedMode.Auto" StickyLastColumn="OnSelect.HasDelegate">
+        <TableHeader>
+            @foreach (var column in Visible)
+            {
+                <th scope="col" title="@SdkJson.NameOf(column)">@FieldHelp.Label(column)</th>
+            }
+        </TableHeader>
+        <RowTemplate Context="item">
+            @foreach (var column in Visible)
+            {
+                <TableCell Label="@FieldHelp.Label(column)">@Render(column.GetValue(item))</TableCell>
+            }
+        </RowTemplate>
+        <RowActions Context="item">
+            @if (OnSelect.HasDelegate)
+            {
+                <Button Variant="ButtonVariant.Outline" Size="ButtonSize.Small" OnClick="() => OnSelect.InvokeAsync(item)">Acciones</Button>
+            }
+        </RowActions>
+    </DataTable>
+}
+else if (_items.Count == 0)
+{
+    <p class="muted">No hay resultados.</p>
+}
+else
+{
+    @* Los elementos con listas propias (items de una factura) no caben en una fila. *@
+    <div class="stack">
+        @foreach (var item in _items)
+        {
+            <div class="nested-item">
+                <div class="nested-item-body"><ObjectView Value="item" /></div>
+            </div>
+        }
+    </div>
+}
+
+@code {
+    private List<object> _items = [];
+    private PropertyInfo[] _columns = [];
+    private PropertyInfo[] _keyColumns = [];
+    private bool _isTable;
+    private bool _showAll;
+
+    private PropertyInfo[] Visible => _showAll ? _columns : _keyColumns;
+    private int Hidden => _columns.Length - _keyColumns.Length;
+
+    [Parameter, EditorRequired] public System.Collections.IList Items { get; set; } = null!;
+
+    /// <summary>Si se define, cada fila ofrece las acciones del documento.</summary>
+    [Parameter] public EventCallback<object> OnSelect { get; set; }
+
+    protected override void OnParametersSet()
+    {
+        _items = [.. Items.Cast<object>()];
+
+        var type = ModelTypes.ListItemType(Items.GetType()) ?? typeof(object);
+        var hasLists = type.GetProperties().Any(p => ModelTypes.ListItemType(p.PropertyType) is not null);
+        _isTable = !DisplayText.IsSimple(type) && type != typeof(object) && type != typeof(JsonElement) && (OnSelect.HasDelegate || !hasLists);
+        _columns = _isTable ? DisplayText.Columns(type) : [];
+        _keyColumns = DisplayText.KeyColumns(_columns);
+    }
+
+    private static RenderFragment Render(object? value) => value switch
+    {
+        bool flag => @<Badge Variant="flag ? BadgeVariant.Success : BadgeVariant.Neutral">@(flag ? "Sí" : "No")</Badge>,
+        _ => @<text>@DisplayText.For(value)</text>
+    };
+}

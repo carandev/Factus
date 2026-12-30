@@ -1,0 +1,27 @@
+@* Pasos del asistente. Se puede saltar a cualquiera; en móvil solo se ven los números. *@
+
+<nav aria-label="Pasos del formulario">
+    <ol class="wizard">
+        @for (var i = 0; i < Titles.Count; i++)
+        {
+            var index = i;
+            var issues = Issues?.Invoke(index) ?? 0;
+
+            <li class="@(index == Current ? "current" : index < Current ? "done" : null) @(issues > 0 ? "has-issues" : null)">
+                <button type="button" title="@Titles[index]" aria-label="@(issues > 0 ? $"{Titles[index]}, {issues} {(issues == 1 ? "problema" : "problemas")}" : Titles[index])" aria-current="@(index == Current ? "step" : null)" @onclick="() => CurrentChanged.InvokeAsync(index)">
+                    <span class="wizard-marker" aria-hidden="true">@(issues > 0 ? "!" : index + 1)</span>
+                    <span class="wizard-title">@Titles[index]</span>
+                </button>
+            </li>
+        }
+    </ol>
+</nav>
+
+@code {
+    [Parameter, EditorRequired] public IReadOnlyList<string> Titles { get; set; } = [];
+    [Parameter] public int Current { get; set; }
+    [Parameter] public EventCallback<int> CurrentChanged { get; set; }
+
+    /// <summary>Cuántos problemas tiene cada paso.</summary>
+    [Parameter] public Func<int, int>? Issues { get; set; }
+}

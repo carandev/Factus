@@ -1,0 +1,106 @@
+{
+  "status": "texto-status",
+  "message": "texto-message",
+  "data": {
+    "data": [
+      {
+        "api_client_name": "texto-api_client_name",
+        "number": "texto-number",
+        "document": {
+          "code": "texto-code",
+          "name": "texto-name"
+        },
+        "operation_type": {
+          "code": "texto-code",
+          "name": "texto-name"
+        },
+        "payment_details": [
+          {
+            "payment_form": {
+              "code": "texto-code",
+              "name": "texto-name"
+            },
+            "payment_method": {
+              "code": "texto-code",
+              "name": "texto-name"
+            },
+            "reference_code": "texto-reference_code",
+            "amount": "100.00",
+            "due_date": "01-12-2026"
+          }
+        ],
+        "reference_code": "texto-reference_code",
+        "customer": {
+          "identification_document": {
+            "code": "texto-code",
+            "name": "texto-name"
+          },
+          "identification": "texto-identification",
+          "dv": "texto-dv",
+          "graphic_representation_name": "texto-graphic_representation_name",
+          "trade_name": null,
+          "company": "texto-company",
+          "names": "texto-names",
+          "address": "texto-address",
+          "email": "texto-email",
+          "phone": "texto-phone",
+          "legal_organization": {
+            "code": "texto-code",
+            "name": "texto-name"
+          },
+          "municipality": {
+            "code": "texto-code",
+            "name": "texto-name",
+            "department": {
+              "code": "texto-code",
+              "name": "texto-name"
+            }
+          }
+        },
+        "total": "100.00",
+        "errors": {
+          "RUT01": "Regla: RUT01, Notificación: mensaje de prueba"
+        },
+        "send_email": false,
+        "has_claim": false,
+        "is_negotiable_instrument": false,
+        "is_validated": false,
+        "validated_at": "01-12-2026",
+        "created_at": "01-12-2026",
+        "credit_notes": [
+          {
+            "id": 7,
+            "number": "texto-number"
+          }
+        ],
+        "debit_notes": [
+          {
+            "id": 7,
+            "number": "texto-number"
+          }
+        ]
+      }
+    ],
+    "pagination": {
+      "total": 7,
+      "per_page": 7,
+      "current_page": 7,
+      "last_page": 7,
+      "from": 7,
+      "to": 7,
+      "links": [
+        {
+          "url": null,
+          "label": "texto-label",
+          "active": false
+        },
+        {
+          "url": "texto-url",
+          "label": 7,
+          "active": true,
+          "page": 7
+        }
+      ]
+    }
+  }
+}

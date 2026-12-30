@@ -1,0 +1,53 @@
+{
+  "reference_code": "FACT-2026-0124",
+  "document": "01",
+  "operation_type": "10",
+  "observation": "Observación de prueba",
+  "payment_details": [
+    {
+      "payment_form": "1",
+      "payment_method_code": "42",
+      "reference_code": "pago-001",
+      "amount": "1900"
+    }
+  ],
+  "cash_rounding_amount": "0.00",
+  "customer": {
+    "identification_document_code": "31",
+    "identification": "123456789",
+    "company": "Alan company name",
+    "trade_name": "Alan trade name",
+    "address": "calle 1 # 1-1",
+    "email": "alan.company@email.com",
+    "phone": "1234567890",
+    "legal_organization_code": "1",
+    "tribute_code": "ZZ",
+    "country_code": "CO",
+    "responsibilities": [
+      "R-99-PN"
+    ],
+    "municipality_code": "68679"
+  },
+  "items": [
+    {
+      "code_reference": "PROD-000A",
+      "name": "Muestra - Producto A",
+      "quantity": "1.00",
+      "discount_rate": "0.00",
+      "price": "0",
+      "commercial_sample": {
+        "reference_price_type": "01",
+        "reference_price": "10000.00"
+      },
+      "unit_measure_code": "94",
+      "standard_code": "999",
+      "taxes": [
+        {
+          "code": "01",
+          "rate": "19.00"
+        }
+      ]
+    }
+  ],
+  "send_email": false
+}

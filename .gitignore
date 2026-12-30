@@ -1,0 +1,30 @@
+# Build
+[Bb]in/
+[Oo]bj/
+artifacts/
+
+# IDE
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+
+# Tests
+TestResults/
+*.trx
+coverage*.xml
+coverage*.json
+
+# NuGet
+*.nupkg
+*.snupkg
+
+# Secretos locales
+.env
+.env.*
+!.env.example
+
+# Herramientas
+.codegraph/
+.atl/

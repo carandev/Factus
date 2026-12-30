@@ -1,0 +1,90 @@
+name: Desplegar el cliente
+
+# Cada cambio en main construye la imagen y la despliega en el runner propio.
+# Para volver a una versión anterior: ejecutarlo a mano con el sha de una imagen ya construida.
+# Nunca se ejecuta desde un pull request: el runner es un servidor real.
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'Factus.Client/**'
+      - 'Factus.SDK/**'
+      - 'docker-compose.prod.yml'
+      - '.dockerignore'
+      - '.github/workflows/deploy-prod.yml'
+  workflow_dispatch:
+    inputs:
+      image_tag:
+        description: 'Sha de una imagen ya construida. Vacío: construir y desplegar main.'
+        required: false
+        type: string
+        default: ''
+
+permissions: {}
+
+concurrency:
+  group: desplegar-cliente
+  cancel-in-progress: false
+
+env:
+  IMAGE: ghcr.io/carandev/factus-sdk-demo
+
+jobs:
+  construir:
+    name: Construir la imagen
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || inputs.image_tag == '')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Entrar a GHCR
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+
+      - run: docker build -f Factus.Client/Dockerfile -t "$IMAGE:$GITHUB_SHA" --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" .
+
+      - run: docker push "$IMAGE:$GITHUB_SHA"
+
+  desplegar:
+    name: Desplegar
+    needs: construir
+    if: ${{ always() && github.ref == 'refs/heads/main' && (needs.construir.result == 'success' || (needs.construir.result == 'skipped' && inputs.image_tag != '')) }}
+    runs-on: [self-hosted, Linux, X64]
+    environment: produccion
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      packages: read
+    env:
+      IMAGE_TAG: ${{ inputs.image_tag || github.sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Descargar la imagen
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          # La clave queda fuera del ~/.docker del usuario del runner.
+          export DOCKER_CONFIG="$RUNNER_TEMP/docker-config"
+          mkdir -p "$DOCKER_CONFIG"
+          trap 'rm -rf "$DOCKER_CONFIG"' EXIT
+          echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker pull "$IMAGE:$IMAGE_TAG"
+
+      - run: docker compose -f docker-compose.prod.yml up -d --remove-orphans
+
+      - name: Comprobar que responde
+        run: |
+          for _ in $(seq 1 30); do
+            if curl -fsS --max-time 5 http://127.0.0.1:18640/health; then exit 0; fi
+            sleep 2
+          done
+          docker compose -f docker-compose.prod.yml logs --tail 100
+          exit 1

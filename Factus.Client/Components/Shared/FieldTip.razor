@@ -1,0 +1,14 @@
+@* Botón «?» con la explicación de un campo. app.js la muestra al pasar el mouse, enfocar o tocar. *@
+
+@if (!string.IsNullOrEmpty(Text))
+{
+    <button type="button" class="tip" aria-label="@($"Ayuda: {Label}")" data-tip="@Text" data-tip-field="@Field">?</button>
+}
+
+@code {
+    [Parameter, EditorRequired] public string Label { get; set; } = string.Empty;
+    [Parameter, EditorRequired] public string? Text { get; set; }
+
+    /// <summary>Nombre del campo en la API.</summary>
+    [Parameter] public string? Field { get; set; }
+}

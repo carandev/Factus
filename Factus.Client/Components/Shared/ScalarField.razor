@@ -1,0 +1,95 @@
+@* Un campo simple del SDK: lista de códigos, catálogo con búsqueda, casilla o texto. *@
+
+<div class="@(IsLongText ? "field trazos-form-full" : "field")">
+    @if (_catalog is not null)
+    {
+        <AutocompleteSelect TItem="FactusCodeName" TValue="string" Label="@_label" KeepCase="true" Required="_required"
+                            Items="_catalog" ValueSelector="c => c.Code" ItemText="Describe" Placeholder="Busca por código o nombre"
+                            NoResultsText="Sin resultados" SearchingText="Buscando…" ClearText="Quitar"
+                            Value="@Text" ValueChanged="SetText" />
+    }
+    else if (_options is not null)
+    {
+        <SelectInput TValue="string" Label="@_label" KeepCase="true" Required="_required"
+                     Options="_options" Value="@(Text ?? string.Empty)" ValueChanged="SetText" />
+    }
+    else if (_type == typeof(bool))
+    {
+        <SelectInput TValue="string" Label="@_label" KeepCase="true" Required="_required"
+                     Options="_required ? YesNo : OptionalYesNo" Value="@(Property.GetValue(Model) switch { true => "true", false => "false", _ => string.Empty })"
+                     ValueChanged="SetText" />
+    }
+    else if (IsLongText)
+    {
+        <TextArea Label="@_label" KeepCase="true" Required="_required" Rows="3" Value="@Text" ValueChanged="SetText" />
+    }
+    else
+    {
+        <TextInput Label="@_label" KeepCase="true" Required="_required" Error="@_error" Type="@_inputType" Placeholder="@_placeholder"
+                   Value="@Text" ValueChanged="SetText" />
+    }
+    <FieldTip Label="@_label" Text="@_help" Field="@SdkJson.NameOf(Property)" />
+</div>
+
+@code {
+    private static readonly SelectOption<string>[] YesNo = [new("true", "Sí"), new("false", "No")];
+    private static readonly SelectOption<string>[] OptionalYesNo = [new(string.Empty, "— Sin enviar —"), .. YesNo];
+
+    private IReadOnlyList<FactusCodeName>? _catalog;
+    private IReadOnlyList<SelectOption<string>>? _options;
+    private Type _type = typeof(string);
+    private string _label = string.Empty;
+    private string? _help;
+    private string? _error;
+    private bool _required;
+    private string _inputType = "text";
+    private string? _placeholder;
+
+    [Parameter, EditorRequired] public PropertyInfo Property { get; set; } = null!;
+    [Parameter, EditorRequired] public object Model { get; set; } = null!;
+    [Parameter] public string? ParentProperty { get; set; }
+
+    private string? Text => Property.GetValue(Model)?.ToString();
+
+    private bool IsLongText => Property.Name is "Observation" or "PdfBase64Encoded";
+
+    // Un valor con otro formato (las horas extra llevan hora) se deja como texto para no perderlo.
+    private bool IsDate => Property.Name.EndsWith("Date", StringComparison.Ordinal)
+        && Property.DeclaringType != typeof(Factus.SDK.Models.Payrolls.PayrollOvertime)
+        && (string.IsNullOrEmpty(Text) || DateOnly.TryParseExact(Text, "yyyy-MM-dd", out _));
+
+    protected override void OnParametersSet()
+    {
+        _type = Nullable.GetUnderlyingType(Property.PropertyType) ?? Property.PropertyType;
+        _label = FieldHelp.Label(Property);
+        _help = FieldHelp.Help(Property);
+        _required = PropertyDocs.IsRequired(Property);
+        _catalog = ReferenceData.CatalogFor(Property.Name);
+        _options = ReferenceData.OptionsFor(Model.GetType(), Property.Name, ParentProperty) is { } codes ? CodeOptions.Build(codes, Text, !_required) : null;
+        _inputType = _type != typeof(string) ? "number" : IsDate ? "date" : "text";
+        _placeholder = Property.Name.EndsWith("Time", StringComparison.Ordinal) ? "HH:mm:ss" : null;
+    }
+
+    private static string Describe(FactusCodeName item) => $"{item.Code} · {item.Name}";
+
+    private void SetText(string? text)
+    {
+        _error = null;
+
+        if (string.IsNullOrEmpty(text))
+        {
+            // Vacío equivale a no enviar el campo, salvo que el SDK lo exija.
+            Property.SetValue(Model, _required ? _type == typeof(string) ? string.Empty : Activator.CreateInstance(_type) : null);
+            return;
+        }
+
+        try
+        {
+            Property.SetValue(Model, _type == typeof(string) ? text : Convert.ChangeType(text, _type, System.Globalization.CultureInfo.InvariantCulture));
+        }
+        catch (Exception ex) when (ex is FormatException or OverflowException)
+        {
+            _error = "Escribe un número válido.";
+        }
+    }
+}

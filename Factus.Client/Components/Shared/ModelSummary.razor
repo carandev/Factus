@@ -1,0 +1,91 @@
+@* Resumen de lo que se va a enviar: solo los campos con valor. *@
+
+<div class="summary">
+    @if (_scalars.Count > 0)
+    {
+        <dl>
+            @foreach (var (property, text) in _scalars)
+            {
+                <div @key="property.Name">
+                    <dt>@FieldHelp.Label(property)</dt>
+                    <dd>@text</dd>
+                </div>
+            }
+        </dl>
+    }
+
+    @foreach (var (property, value) in _nested)
+    {
+        <div class="summary-group" @key="property.Name">
+            @* Con un solo objeto el título repetiría el del paso. *@
+            @if (_scalars.Count > 0 || _nested.Count > 1 || Properties is null)
+            {
+                <h4>@FieldHelp.Label(property)</h4>
+            }
+            @if (value is System.Collections.IList list)
+            {
+                @for (var i = 0; i < list.Count; i++)
+                {
+                    var item = list[i]!;
+                    <div class="summary-item">
+                        @if (item is string text)
+                        {
+                            <span>@text</span>
+                        }
+                        else
+                        {
+                            <strong>@FieldHelp.ItemLabel(property) @(i + 1)</strong>
+                            <ModelSummary Model="item" ParentProperty="@property.Name" />
+                        }
+                    </div>
+                }
+            }
+            else
+            {
+                <ModelSummary Model="value" ParentProperty="@property.Name" />
+            }
+        </div>
+    }
+
+    @if (_scalars.Count == 0 && _nested.Count == 0)
+    {
+        <p class="muted">Sin datos.</p>
+    }
+</div>
+
+@code {
+    private List<(PropertyInfo Property, string Text)> _scalars = [];
+    private List<(PropertyInfo Property, object Value)> _nested = [];
+
+    [Parameter, EditorRequired] public object Model { get; set; } = null!;
+    [Parameter] public IReadOnlyList<PropertyInfo>? Properties { get; set; }
+    [Parameter] public string? ParentProperty { get; set; }
+
+    protected override void OnParametersSet()
+    {
+        _scalars = [];
+        _nested = [];
+
+        foreach (var property in Properties ?? ModelFactory.EditableProperties(Model.GetType()))
+        {
+            var value = property.GetValue(Model);
+            if (value is null or "" or System.Collections.ICollection { Count: 0 })
+                continue;
+
+            if (ModelTypes.IsScalar(property.PropertyType))
+                _scalars.Add((property, Describe(property, value)));
+            else
+                _nested.Add((property, value));
+        }
+    }
+
+    private string Describe(PropertyInfo property, object value)
+    {
+        if (value is bool flag)
+            return flag ? "Sí" : "No";
+
+        var text = value.ToString()!;
+        var codes = ReferenceData.CatalogFor(property.Name) ?? ReferenceData.OptionsFor(Model.GetType(), property.Name, ParentProperty);
+        return codes?.FirstOrDefault(c => c.Code == text) is { } code ? $"{code.Code} · {code.Name}" : text;
+    }
+}

@@ -1,0 +1,12 @@
+@inject FactusSession Session
+
+<span title="@Session.BaseUrl">
+    @if (Session.BaseUrl.Contains("sandbox", StringComparison.OrdinalIgnoreCase))
+    {
+        <Badge Variant="BadgeVariant.Success">Sandbox</Badge>
+    }
+    else
+    {
+        <Badge Variant="BadgeVariant.Warning">@(new Uri(Session.BaseUrl).Host)</Badge>
+    }
+</span>

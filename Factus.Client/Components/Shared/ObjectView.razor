@@ -1,0 +1,60 @@
+@* Muestra cualquier respuesta del SDK: datos simples primero y objetos o listas debajo. *@
+
+@if (Value is JsonElement json)
+{
+    <pre class="json">@SdkJson.Format(json.GetRawText())</pre>
+}
+else if (Value is System.Collections.IDictionary || DisplayText.IsSimple(Value.GetType()))
+{
+    <p class="mono">@DisplayText.For(Value)</p>
+}
+else if (Value is System.Collections.IList list)
+{
+    <ItemsTable Items="list" />
+}
+else
+{
+    <div class="stack">
+        @if (_simple.Length > 0)
+        {
+        <DescriptionList Variant="DescriptionListVariant.Plain" Columns="3">
+            @foreach (var property in _simple)
+            {
+                <DescriptionItem Label="@SdkJson.NameOf(property)">
+                    <span class="mono">@DisplayText.For(property.GetValue(Value))</span>
+                </DescriptionItem>
+            }
+        </DescriptionList>
+        }
+
+        @foreach (var (property, value) in _nested)
+        {
+            <details class="nested" open="@(Depth == 0)" @key="property.Name">
+                <summary>@SdkJson.NameOf(property)</summary>
+                <ObjectView Value="value" Depth="Depth + 1" />
+            </details>
+        }
+    </div>
+}
+
+@code {
+    private PropertyInfo[] _simple = [];
+    private List<(PropertyInfo Property, object Value)> _nested = [];
+
+    [Parameter, EditorRequired] public object Value { get; set; } = null!;
+
+    /// <summary>Solo el primer nivel empieza desplegado: las respuestas completas son muy largas.</summary>
+    [Parameter] public int Depth { get; set; }
+
+    protected override void OnParametersSet()
+    {
+        if (Value is JsonElement or System.Collections.ICollection || DisplayText.IsSimple(Value.GetType()))
+            return;
+
+        var properties = Value.GetType().GetProperties().Where(p => p.GetIndexParameters().Length == 0).ToArray();
+        _simple = [.. properties.Where(p => DisplayText.IsSimple(p.PropertyType))];
+        _nested = [.. properties.Except(_simple)
+            .Select(p => (p, p.GetValue(Value)!))
+            .Where(p => p.Item2 is not null and not System.Collections.ICollection { Count: 0 })];
+    }
+}

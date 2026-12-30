@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="Factus.Client/Factus.Client.csproj" Id="3e39d9c9-7f1d-4c12-a9ce-30e3c2001b9d" />
+  <Project Path="Factus.SDK.Tests/Factus.SDK.Tests.csproj" />
+  <Project Path="Factus.SDK/Factus.SDK.csproj" />
+</Solution>

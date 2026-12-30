@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <base href="/" />
+    <link rel="icon" href="data:," />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Marcellus&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" />
+    <script src="_content/Trazos.UI/trazos-theme.js"></script>
+    <link rel="stylesheet" href="_content/Trazos.UI/trazos.css" />
+    <link rel="stylesheet" href="@Assets["app.css"]" />
+    <link rel="stylesheet" href="@Assets["Factus.Client.styles.css"]" />
+    <ImportMap />
+    <HeadOutlet @rendermode="_mode" />
+</head>
+
+<body>
+    <Routes @rendermode="_mode" />
+    <script src="@Assets["app.js"]"></script>
+    <script src="_framework/blazor.web.js"></script>
+</body>
+
+</html>
+
+@code {
+    // Sin prerender: la sesión vive en el circuito y se perdería entre las dos pasadas.
+    private static readonly InteractiveServerRenderMode _mode = new(prerender: false);
+}

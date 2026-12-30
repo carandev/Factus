@@ -1,0 +1,50 @@
+{
+  "status": "texto-status",
+  "message": "texto-message",
+  "data": {
+    "id": "texto-id",
+    "issue_date": "01-12-2026",
+    "issue_time": "10:00:00",
+    "number": "texto-number",
+    "payment_details": [
+      {
+        "payment_form": {
+          "code": "texto-code",
+          "name": "texto-name"
+        },
+        "payment_method": {
+          "code": "texto-code",
+          "name": "texto-name"
+        },
+        "reference_code": "texto-reference_code",
+        "due_date": "01-12-2026"
+      }
+    ],
+    "provider": {
+      "nit": "texto-nit",
+      "dv": "texto-dv",
+      "name": "texto-name",
+      "identification_document": {
+        "code": "texto-code",
+        "name": "texto-name"
+      }
+    },
+    "cufe": "texto-cufe",
+    "total": "100.00",
+    "has_claim": 1,
+    "is_negotiable_instrument": 1,
+    "events": [
+      {
+        "number": "texto-number",
+        "cude": "texto-cude",
+        "code": "texto-code",
+        "name": "texto-name",
+        "effective_date": "01-12-2026",
+        "effective_time": "10:00:00",
+        "person_identification": "texto-person_identification",
+        "person_names": "texto-person_names"
+      }
+    ],
+    "created_at": "01-12-2026"
+  }
+}

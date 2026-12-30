@@ -1,0 +1,43 @@
+{
+  "status": "texto-status",
+  "message": "texto-message",
+  "data": {
+    "url_logo": "texto-url_logo",
+    "nit": "texto-nit",
+    "dv": "texto-dv",
+    "company": "texto-company",
+    "trade_name": "texto-trade_name",
+    "names": "texto-names",
+    "surnames": "texto-surnames",
+    "graphic_representation_name": "texto-graphic_representation_name",
+    "registration_code": "texto-registration_code",
+    "economic_activity": "texto-economic_activity",
+    "phone": "texto-phone",
+    "email": "texto-email",
+    "address": "texto-address",
+    "tribute": {
+      "code": "texto-code",
+      "name": "texto-name"
+    },
+    "legal_organization": {
+      "code": "texto-code",
+      "name": "texto-name"
+    },
+    "municipality": {
+      "code": "texto-code",
+      "name": "texto-name",
+      "department": {
+        "code": "texto-code",
+        "name": "texto-name"
+      }
+    },
+    "responsibilities": [
+      {
+        "code": "texto-code",
+        "name": "texto-name"
+      }
+    ],
+    "created_at": "01-12-2026",
+    "updated_at": "01-12-2026"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "status": "texto-status",
+  "message": "texto-message",
+  "data": {
+    "id": 7,
+    "document": "texto-document",
+    "document_name": "texto-document_name",
+    "prefix": "texto-prefix",
+    "from": null,
+    "to": null,
+    "current": 7,
+    "resolution_number": null,
+    "start_date": null,
+    "end_date": null,
+    "technical_key": null,
+    "is_expired": false,
+    "is_active": true,
+    "is_external": false,
+    "created_at": "01-12-2026",
+    "updated_at": "01-12-2026"
+  }
+}

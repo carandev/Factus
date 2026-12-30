@@ -1,0 +1,77 @@
+{
+  "status": "texto-status",
+  "message": "texto-message",
+  "data": {
+    "data": [
+      {
+        "reference_code": "texto-reference_code",
+        "number": "texto-number",
+        "api_client_name": "texto-api_client_name",
+        "customer": {
+          "identification_document": {
+            "code": "texto-code",
+            "name": "texto-name"
+          },
+          "identification": "texto-identification",
+          "dv": "texto-dv",
+          "graphic_representation_name": "texto-graphic_representation_name",
+          "trade_name": "texto-trade_name",
+          "company": "texto-company",
+          "names": "texto-names",
+          "address": "texto-address",
+          "email": "texto-email",
+          "phone": "texto-phone",
+          "legal_organization": {
+            "code": "texto-code",
+            "name": "texto-name"
+          },
+          "municipality": {
+            "code": "texto-code",
+            "name": "texto-name",
+            "department": {
+              "code": "texto-code",
+              "name": "texto-name"
+            }
+          }
+        },
+        "correction_concept": {
+          "code": "texto-code",
+          "name": "texto-name"
+        },
+        "customization_id": {
+          "code": "texto-code",
+          "name": "texto-name"
+        },
+        "total": "100.00",
+        "errors": [
+          "Regla: RUT01, Notificación: mensaje de prueba"
+        ],
+        "send_email": false,
+        "is_validated": true,
+        "validated_at": null,
+        "created_at": "01-12-2026"
+      }
+    ],
+    "pagination": {
+      "total": 7,
+      "per_page": 7,
+      "current_page": 7,
+      "last_page": 7,
+      "from": 7,
+      "to": 7,
+      "links": [
+        {
+          "url": null,
+          "label": "texto-label",
+          "active": false
+        },
+        {
+          "url": "texto-url",
+          "label": 7,
+          "active": true,
+          "page": 7
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,10 @@
+<nav class="op-nav" aria-label="Acciones del documento">
+    @foreach (var link in Links)
+    {
+        <a href="@link.Href">@link.Title</a>
+    }
+</nav>
+
+@code {
+    [Parameter, EditorRequired] public IReadOnlyList<DocumentLink> Links { get; set; } = [];
+}

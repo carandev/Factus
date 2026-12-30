@@ -1,0 +1,483 @@
+@page "/{ModuleSlug}"
+@page "/{ModuleSlug}/{OperationSlug}"
+@inject FactusSession Session
+@inject NavigationManager Navigation
+@inject IDialogService Dialogs
+@inject IJSRuntime Js
+
+@if (_module is null || _operation is null)
+{
+    <EmptyState Title="Página no encontrada" Description="Esa operación no existe en el SDK." />
+    return;
+}
+
+<PageTitle>@_operation.Title · @_module.Title</PageTitle>
+
+<div class="stack">
+    <PageHeader Title="@_module.Title" Subtitle="@_module.Description" />
+
+    <nav class="op-nav" aria-label="Operaciones">
+        @foreach (var operation in _module.Operations)
+        {
+            <a href="@operation.Href" class="@(operation == _operation ? "active" : null)" aria-current="@(operation == _operation ? "page" : null)">@operation.Title</a>
+        }
+    </nav>
+
+    <Card>
+        <form id="operacion" class="stack" @onsubmit="SubmitAsync">
+            <div class="row">
+                <h2 class="grow">@_operation.Title</h2>
+                <span class="mono muted">@_operation.SdkCall</span>
+            </div>
+
+            @if (_examples.Count > 0 && (!InWizard || _step == 0))
+            {
+                <div class="field">
+                    <SelectInput TValue="string" Label="Empezar con un ejemplo" KeepCase="true" Options="_exampleOptions" Value="@_example" ValueChanged="LoadExample" />
+                    <FieldTip Label="Empezar con un ejemplo" Text="Rellena el formulario con un caso de la documentación oficial y reemplaza lo que hayas escrito. La referencia se genera nueva y el rango queda vacío." />
+                </div>
+            }
+
+            @if (_arguments.Any(a => a.Kind is ArgumentKind.Text))
+            {
+                <FormGrid Columns="2">
+                    @foreach (var argument in _arguments.Where(a => a.Kind is ArgumentKind.Text))
+                    {
+                        <div class="field" @key="argument">
+                            @if (argument.Options is { } options)
+                            {
+                                <SelectInput TValue="string" Label="@argument.Label" KeepCase="true" Required="true" Options="options" @bind-Value="argument.Text" />
+                            }
+                            else
+                            {
+                                <TextInput Label="@argument.Label" KeepCase="true" Required="true" @bind-Value="argument.Text" />
+                            }
+                            <FieldTip Label="@argument.Label" Text="@argument.Help" Field="@argument.Name" />
+                        </div>
+                    }
+                </FormGrid>
+            }
+
+            @if (_arguments.Any(a => a.Kind is ArgumentKind.File))
+            {
+                <label class="stack">
+                    <span>Imagen PNG o JPG, máximo 200 KB y 300×300 píxeles</span>
+                    <InputFile accept=".png,.jpg,.jpeg" OnChange="LoadFileAsync" />
+                </label>
+            }
+
+            @if (_body is not null)
+            {
+                @if (_operation.Kind == OperationKind.Query)
+                {
+                    <ObjectForm @key="_body.Model" Model="_body.Model!" ShowAll="true" />
+                }
+                else
+                {
+                    <Tabs @bind-ActiveIndex:get="_bodyTab" @bind-ActiveIndex:set="ChangeTab">
+                        <TabItem Title="Formulario">
+                            @if (_steps.Count == 0)
+                            {
+                                <ObjectForm @key="_body.Model" Model="_body.Model!" />
+                            }
+                            else
+                            {
+                                <div class="stack">
+                                    <WizardNav Titles="_stepTitles" Current="_step" CurrentChanged="GoToStepAsync" Issues="IssuesIn" />
+
+                                    @if (_step < _steps.Count)
+                                    {
+                                        <div>
+                                            @* Con una sola sección, su título ya nombra el paso. *@
+                                            @if (_steps[_step].Properties.Count > 1)
+                                            {
+                                                <h3 class="step-title">@_steps[_step].Title</h3>
+                                            }
+                                            <p class="muted">@_steps[_step].Description</p>
+                                        </div>
+                                        <ObjectForm @key="(_body.Model, _step)" Model="_body.Model!" Properties="_steps[_step].Properties" />
+                                    }
+                                    else
+                                    {
+                                        <div>
+                                            <h3 class="step-title">Revisar y enviar</h3>
+                                            <p class="muted">Esto es lo que se enviará a Factus. Los campos vacíos no se incluyen.</p>
+                                        </div>
+                                        @for (var i = 0; i < _steps.Count; i++)
+                                        {
+                                            var index = i;
+                                            <section class="review" @key="index">
+                                                <header class="nested-header">
+                                                    <h3 class="grow-any">@_steps[index].Title</h3>
+                                                    <Button Variant="ButtonVariant.Outline" Size="ButtonSize.Small" aria-label="@($"Editar {_steps[index].Title}")" OnClick="() => GoToStepAsync(index)">Editar</Button>
+                                                </header>
+                                                <ModelSummary Model="_body.Model!" Properties="_steps[index].Properties" />
+                                            </section>
+                                        }
+                                    }
+                                </div>
+                            }
+                        </TabItem>
+                        <TabItem Title="JSON">
+                            <TextArea Class="json-editor" Label="Cuerpo de la petición" Rows="24" @bind-Value="_json" Error="@_jsonError"
+                                      HelperText="Se convierte al modelo del SDK antes de enviarse: los campos que el SDK no conoce se descartan." />
+                        </TabItem>
+                    </Tabs>
+                }
+            }
+
+            @if (_problem is not null)
+            {
+                <Alert Tone="AlertTone.Danger" Title="Revisa el formulario">@_problem</Alert>
+            }
+
+            @if (_validation.Count > 0 && (!InWizard || IsLastStep))
+            {
+                <Alert Tone="AlertTone.Warning" Title="Hay campos por revisar">
+                    <ChildContent>
+                        <ul class="plain-list">
+                            @foreach (var issue in _validation)
+                            {
+                                var target = InWizard ? FormSteps.IndexOf(_steps, issue.Path) : -1;
+                                <li>
+                                    <span class="mono">@issue.Path</span>: @issue.Message
+                                    @if (target >= 0)
+                                    {
+                                        <button type="button" class="link" @onclick="() => GoToStepAsync(target)">Ir a @_steps[target].Title</button>
+                                    }
+                                </li>
+                            }
+                        </ul>
+                    </ChildContent>
+                    <Actions>
+                        <Button Variant="ButtonVariant.Outline" Size="ButtonSize.Small" OnClick="() => RunAsync(skipValidation: true)">Enviar de todos modos</Button>
+                    </Actions>
+                </Alert>
+            }
+
+            <div class="row form-footer">
+                @if (InWizard && _step > 0)
+                {
+                    <Button Variant="ButtonVariant.Outline" OnClick="() => GoToStepAsync(_step - 1)">Atrás</Button>
+                }
+                <span class="grow-any"></span>
+                @if (InWizard && !IsLastStep)
+                {
+                    @if (_step < _steps.Count - 1)
+                    {
+                        <span class="wide-only"><Button Variant="ButtonVariant.Ghost" OnClick="() => GoToStepAsync(_steps.Count)">Ir a revisar</Button></span>
+                    }
+                    <Button Type="submit">@(_step == _steps.Count - 1 ? "Revisar" : "Siguiente")</Button>
+                }
+                else
+                {
+                    <Button Type="submit" Loading="_running" Variant="_operation.Kind == OperationKind.Delete ? ButtonVariant.Wine : ButtonVariant.Primary">@SubmitText</Button>
+                }
+            </div>
+        </form>
+    </Card>
+
+    @if (_result is not null)
+    {
+        <div id="resultado">
+            <ResultView Module="_module" Operation="_operation" Result="_result" PageChanged="PageCallback" OnSelect="SelectCallback" />
+        </div>
+    }
+</div>
+
+<Modal @bind-IsOpen="_actionsOpen" Title="@_selectedTitle">
+    <div class="stack">
+        <DocumentActions Links="_selectedLinks" />
+        @if (_selected is not null)
+        {
+            <ObjectView Value="_selected" />
+        }
+    </div>
+</Modal>
+
+@code {
+    private ApiModule? _module;
+    private Operation? _operation;
+    private List<OperationArgument> _arguments = [];
+    private OperationArgument? _body;
+    private IReadOnlyList<PayloadExample> _examples = [];
+    private IReadOnlyList<SelectOption<string>> _exampleOptions = [];
+    private IReadOnlyList<ValidationIssue> _validation = [];
+    private IReadOnlyList<FormStep> _steps = [];
+    private IReadOnlyList<string> _stepTitles = [];
+    private IReadOnlyList<DocumentLink> _selectedLinks = [];
+    private OperationResult? _result;
+    private string _example = string.Empty;
+    private string? _json;
+    private string? _jsonError;
+    private string? _problem;
+    private string _selectedTitle = string.Empty;
+    private object? _selected;
+    private string? _scrollTo;
+    private int _bodyTab;
+    private int _step;
+    private bool _running;
+    private bool _actionsOpen;
+
+    [Parameter] public string ModuleSlug { get; set; } = string.Empty;
+    [Parameter] public string? OperationSlug { get; set; }
+
+    // El asistente solo aplica a la pestaña del formulario; en JSON se envía directo.
+    private bool InWizard => _steps.Count > 0 && _bodyTab == 0;
+
+    // Después de los pasos con campos viene la revisión.
+    private bool IsLastStep => _step == _steps.Count;
+
+    private string SubmitText => _operation!.Kind switch
+    {
+        OperationKind.Query => "Consultar",
+        OperationKind.Delete => "Eliminar",
+        _ => "Enviar"
+    };
+
+    private EventCallback<int> PageCallback => _arguments.Any(a => a.Kind is ArgumentKind.Page)
+        ? EventCallback.Factory.Create<int>(this, ChangePageAsync)
+        : default;
+
+    private EventCallback<object> SelectCallback => _operation!.Slug == "listar"
+        ? EventCallback.Factory.Create<object>(this, SelectDocument)
+        : default;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        _module = Catalog.FindModule(ModuleSlug);
+        var operation = OperationSlug is null ? _module?.Operations[0] : _module?.Operations.FirstOrDefault(o => o.Slug == OperationSlug);
+
+        if (operation is null || operation == _operation)
+        {
+            _operation = operation;
+            return;
+        }
+
+        _operation = operation;
+        _result = null;
+        _validation = [];
+        _problem = _jsonError = null;
+        _bodyTab = _step = 0;
+        _actionsOpen = false;
+        _arguments = [.. operation.Parameters.Select(OperationArgument.Create)];
+        _body = _arguments.FirstOrDefault(a => a.Kind is ArgumentKind.Model);
+        _steps = _body is null || operation.Kind == OperationKind.Query ? [] : FormSteps.For(_body.Type);
+        _stepTitles = [.. _steps.Select(step => step.Title), "Revisar"];
+        _examples = ReferenceData.ExamplesFor(operation.Examples);
+        _exampleOptions = [.. _examples.Select(e => new SelectOption<string>(e.Name, e.Name))];
+
+        if (_examples.Count > 0)
+            LoadExample(_examples[0].Name);
+
+        if (operation.PrefillMethod is not null)
+            await PrefillAsync(operation);
+
+        var query = Microsoft.AspNetCore.WebUtilities.QueryHelpers.ParseQuery(Navigation.ToAbsoluteUri(Navigation.Uri).Query);
+        ApplyQuery(query);
+
+        if (operation.Key == "autenticacion/renovar" && Session.Results.TryGetValue("autenticacion/token", out var token)
+            && token.Value is Factus.SDK.Models.Auth.FactusAuthResponse auth)
+            _arguments[0].Text = auth.RefreshToken;
+
+        if (operation.RunsUnattended || (operation.Kind == OperationKind.Query && query.ContainsKey("ejecutar")))
+            await RunAsync(skipValidation: true);
+    }
+
+    private void ApplyQuery(Dictionary<string, Microsoft.Extensions.Primitives.StringValues> query)
+    {
+        foreach (var (name, value) in query)
+        {
+            if (_arguments.FirstOrDefault(a => a.Kind is ArgumentKind.Text && a.Name == name) is { } argument)
+                argument.Text = value.ToString();
+            else if (_body?.Model?.GetType().GetProperty(name) is { CanWrite: true } property && property.PropertyType == typeof(string))
+                property.SetValue(_body.Model, value.ToString());
+        }
+    }
+
+    private void LoadExample(string? name)
+    {
+        if (_body is null || _examples.FirstOrDefault(e => e.Name == name) is not { } example)
+            return;
+
+        var model = JsonSerializer.Deserialize(example.Json, _body.Type, SdkJson.Options)!;
+
+        // Factus rechaza las referencias repetidas.
+        model.GetType().GetProperty("ReferenceCode")?.SetValue(model, $"PRUEBA-{DateTime.Now:yyyyMMddHHmmss}");
+
+        _example = example.Name;
+        SetModel(model);
+    }
+
+    private void SetModel(object model)
+    {
+        _body!.Model = model;
+        _json = JsonSerializer.Serialize(model, model.GetType(), SdkJson.Options);
+        _jsonError = null;
+        _validation = [];
+    }
+
+    private async Task PrefillAsync(Operation operation)
+    {
+        var source = _module!.Operations.First(o => o.Method == operation.PrefillMethod);
+        var current = await Session.ExecuteAsync(source, []);
+
+        if (current is { IsSuccess: true, Value: { } value } && _operation == operation && _body is not null)
+            SetModel(value is FactusCompanyResponse { Data: { } company } ? company.ToUpdateRequest() : value);
+        else if (!current.IsSuccess)
+            _problem = $"No se pudieron cargar los datos actuales: {current.Error ?? current.Trace?.StatusCode.ToString()}";
+    }
+
+    private void ChangeTab(int tab)
+    {
+        if (tab == _bodyTab)
+            return;
+
+        if (tab == 1)
+            SetModel(_body!.Model!);
+        else if (!ApplyJson())
+            return;
+
+        _bodyTab = tab;
+    }
+
+    private bool ApplyJson()
+    {
+        try
+        {
+            var model = JsonSerializer.Deserialize(_json ?? string.Empty, _body!.Type, SdkJson.Options);
+            if (model is null)
+            {
+                _jsonError = "El cuerpo no puede ser null.";
+                return false;
+            }
+
+            _body.Model = model;
+            _jsonError = null;
+            return true;
+        }
+        catch (JsonException ex)
+        {
+            _jsonError = ex.Message;
+            return false;
+        }
+    }
+
+    private async Task LoadFileAsync(InputFileChangeEventArgs args)
+    {
+        const int maxBytes = 200 * 1024;
+        _problem = null;
+
+        if (args.File.Size > maxBytes)
+        {
+            _problem = "La imagen pesa más de 200 KB.";
+            return;
+        }
+
+        using var buffer = new MemoryStream();
+        await args.File.OpenReadStream(maxBytes).CopyToAsync(buffer);
+
+        _arguments.First(a => a.Kind is ArgumentKind.File).File = buffer.ToArray();
+        _arguments.First(a => a.Name == "fileName").Text = args.File.Name;
+    }
+
+    private Task SubmitAsync()
+    {
+        if (_arguments.FirstOrDefault(a => a.Kind is ArgumentKind.Page) is { } page)
+            page.Page = 1;
+
+        if (InWizard && !IsLastStep)
+            return GoToStepAsync(_step + 1);
+
+        return RunAsync(skipValidation: false);
+    }
+
+    private Task GoToStepAsync(int step)
+    {
+        _step = step;
+        _problem = null;
+
+        // Al revisar se muestran de una vez los problemas de todos los pasos.
+        _validation = IsLastStep ? SdkValidation.Validate(_body!.Model) : _validation;
+        _scrollTo = "operacion";
+        return Task.CompletedTask;
+    }
+
+    private int IssuesIn(int step) =>
+        step < _steps.Count ? _validation.Count(issue => FormSteps.IndexOf(_steps, issue.Path) == step) : 0;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (_scrollTo is not { } target)
+            return;
+
+        _scrollTo = null;
+        await Js.InvokeVoidAsync("factus.show", target);
+    }
+
+    private Task ChangePageAsync(int page)
+    {
+        _arguments.First(a => a.Kind is ArgumentKind.Page).Page = page;
+        return RunAsync(skipValidation: true);
+    }
+
+    private async Task RunAsync(bool skipValidation)
+    {
+        if (_running || _operation is not { } operation)
+            return;
+
+        _problem = null;
+        _validation = [];
+
+        if (_bodyTab == 1 && !ApplyJson())
+            return;
+
+        if (_arguments.FirstOrDefault(a => a.IsMissing) is { } missing)
+        {
+            _problem = missing.Kind is ArgumentKind.File or ArgumentKind.FileName ? "Elige una imagen." : $"Completa el campo «{missing.Label}».";
+            return;
+        }
+
+        if (!skipValidation)
+        {
+            _validation = operation.Kind == OperationKind.Query ? [] : SdkValidation.Validate(_body?.Model);
+            if (_validation.Count > 0)
+                return;
+        }
+
+        if (operation.Kind == OperationKind.Delete && !await Dialogs.ConfirmAsync(
+                $"Se eliminará «{_arguments[0].Text}» en Factus.", "Eliminar", "Eliminar", confirmVariant: ButtonVariant.Wine))
+            return;
+
+        _running = true;
+
+        try
+        {
+            var result = await Session.ExecuteAsync(operation, [.. _arguments.Select(a => a.Value)]);
+
+            // El usuario pudo cambiar de página mientras tanto.
+            if (_operation == operation)
+            {
+                _result = result;
+
+                // Las consultas automáticas no mueven la página al abrirla.
+                if (!skipValidation || operation.Kind != OperationKind.Query)
+                    _scrollTo = "resultado";
+            }
+        }
+        finally
+        {
+            _running = false;
+        }
+    }
+
+    private void SelectDocument(object document)
+    {
+        _selected = document;
+        _selectedLinks = DocumentLinks.For(_module!, document, _operation!.Slug);
+        _selectedTitle = document.GetType().GetProperty("Number")?.GetValue(document) as string is { Length: > 0 } number
+            ? number
+            : $"{_module!.Title} {document.GetType().GetProperty("Id")?.GetValue(document)}";
+        _actionsOpen = true;
+    }
+}

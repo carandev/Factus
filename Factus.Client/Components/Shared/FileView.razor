@@ -1,0 +1,51 @@
+@inject IJSRuntime Js
+
+<div class="stack">
+    <div class="row">
+        <span class="mono grow">@File.FileName</span>
+        @if (IsPdf)
+        {
+            <Button Variant="ButtonVariant.Outline" OnClick="() => DeliverAsync(open: true)">Abrir</Button>
+        }
+        <Button OnClick="() => DeliverAsync(open: false)">Descargar</Button>
+    </div>
+    @if (_text is not null)
+    {
+        <pre class="json">@_text</pre>
+    }
+</div>
+
+@code {
+    private string? _text;
+
+    [Parameter, EditorRequired] public ResponseFile File { get; set; } = null!;
+
+    private bool IsPdf => File.ContentType == "application/pdf";
+
+    protected override void OnParametersSet() => _text = File.ContentType == "application/xml" ? ReadXml() : null;
+
+    private string ReadXml()
+    {
+        try
+        {
+            var bytes = Convert.FromBase64String(File.Base64);
+
+            try
+            {
+                using var stream = new MemoryStream(bytes);
+                return System.Xml.Linq.XDocument.Load(stream).ToString();
+            }
+            catch (System.Xml.XmlException)
+            {
+                return System.Text.Encoding.UTF8.GetString(bytes);
+            }
+        }
+        catch (FormatException)
+        {
+            return "El contenido no es base64 válido.";
+        }
+    }
+
+    private ValueTask DeliverAsync(bool open) =>
+        Js.InvokeVoidAsync("factus.file", File.Base64, File.FileName, File.ContentType, open);
+}

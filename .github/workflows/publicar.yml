@@ -1,0 +1,85 @@
+name: Publicar en NuGet
+
+# Se publica al subir una etiqueta de versión: v0.1.0-beta publica Factus.SDK 0.1.0-beta.
+#
+# Usa Trusted Publishing: no hay ninguna clave guardada. La política en nuget.org debe indicar
+# el dueño carandev, el repositorio Factus, el archivo publicar.yml y el ambiente nuget.
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions: {}
+
+concurrency:
+  group: publicar
+  cancel-in-progress: false
+
+jobs:
+  empaquetar:
+    name: Probar y empaquetar
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+
+      - name: Leer la versión de la etiqueta
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          if ! [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
+            echo "::error::La etiqueta $GITHUB_REF_NAME no es una versión válida, por ejemplo v0.1.0-beta"
+            exit 1
+          fi
+          if ! grep -qF "## [$version]" CHANGELOG.md; then
+            echo "::error::CHANGELOG.md no tiene una sección para $version"
+            exit 1
+          fi
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+
+      - run: dotnet test Factus.SDK.Tests -c Release
+
+      - run: dotnet pack Factus.SDK -c Release -p:Version="$VERSION" -o paquetes
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: paquetes
+          path: paquetes
+          if-no-files-found: error
+
+  # El permiso para pedir la clave temporal queda aislado: este trabajo no ejecuta código del repositorio.
+  publicar:
+    name: Publicar
+    needs: empaquetar
+    runs-on: ubuntu-latest
+    environment: nuget
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: paquetes
+          path: paquetes
+
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Pedir la clave temporal a NuGet
+        id: login
+        uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841 # v1.2.0
+        with:
+          user: carandev
+
+      # Sube también los símbolos (.snupkg) que están junto al paquete.
+      - name: Subir el paquete
+        env:
+          NUGET_API_KEY: ${{ steps.login.outputs.NUGET_API_KEY }}
+        run: dotnet nuget push "paquetes/*.nupkg" --api-key "$NUGET_API_KEY" --source https://api.nuget.org/v3/index.json --skip-duplicate

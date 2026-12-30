@@ -1,0 +1,15 @@
+{
+  "status": "texto-status",
+  "message": "texto-message",
+  "data": {
+    "id": "texto-id",
+    "document": "texto-document",
+    "document_name": "texto-document_name",
+    "prefix": "texto-prefix",
+    "current": 7,
+    "is_active": true,
+    "deleted_at": null,
+    "created_at": "01-12-2026",
+    "updated_at": "01-12-2026"
+  }
+}

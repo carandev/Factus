@@ -1,0 +1,1447 @@
+{
+  "AccountNumber": {
+    "label": "Número de cuenta"
+  },
+  "AccountType": {
+    "label": "Tipo de cuenta"
+  },
+  "AccrualTypeCode": {
+    "label": "Tipo",
+    "help": "Variante de este concepto. Si el concepto no tiene tabla de códigos, el valor por defecto es 1."
+  },
+  "Accruals": {
+    "label": "Devengados"
+  },
+  "AdditionalProperties": {
+    "label": "Características adicionales"
+  },
+  "Address": {
+    "label": "Dirección"
+  },
+  "Advance": {
+    "label": "Anticipos"
+  },
+  "AllowanceCharges": {
+    "label": "Descuentos y recargos",
+    "help": "Descuentos o recargos aplicados al total del documento, no a un producto. Agrega una entrada por cada uno."
+  },
+  "Allowances": {
+    "label": "Auxilios"
+  },
+  "Amount": {
+    "label": "Valor"
+  },
+  "ApiClientName": {
+    "label": "Cliente de la API"
+  },
+  "BankName": {
+    "label": "Banco"
+  },
+  "BaseAmount": {
+    "label": "Base de cálculo"
+  },
+  "Beneficiary": {
+    "label": "Paciente",
+    "help": "Paciente que recibió el servicio de salud. Obligatorio para el tipo de operación SS-Recaudo."
+  },
+  "BillNumber": {
+    "label": "Número de la factura"
+  },
+  "BillingPeriod": {
+    "label": "Período de facturación",
+    "help": "Rango de fechas que cubre el cobro: servicios públicos, arrendamientos, matrículas y similares. Si lo agregas, llena sus campos."
+  },
+  "Bonuses": {
+    "label": "Bonificaciones"
+  },
+  "BrandNames": {
+    "label": "Marcas"
+  },
+  "CashRoundingAmount": {
+    "label": "Ajuste por redondeo",
+    "help": "Diferencia entre lo pagado y el total por falta de monedas de baja denominación. Negativo redondea hacia abajo y positivo hacia arriba. Máximo ±500.00."
+  },
+  "ClaimConceptCode": {
+    "label": "Motivo del reclamo"
+  },
+  "ClothingAllowance": {
+    "label": "Dotación"
+  },
+  "Code": {
+    "label": "Código"
+  },
+  "CodeReference": {
+    "label": "Código del producto"
+  },
+  "CollectionConceptCode": {
+    "label": "Concepto de recaudo"
+  },
+  "CommercialSample": {
+    "label": "Muestra comercial"
+  },
+  "Commissions": {
+    "label": "Comisiones"
+  },
+  "Company": {
+    "label": "Razón social",
+    "help": "Nombre legal de la empresa. Obligatorio cuando el tipo de organización es 1 (persona jurídica)."
+  },
+  "CompanyName": {
+    "label": "Nombre del emisor"
+  },
+  "CompanyNit": {
+    "label": "NIT del emisor"
+  },
+  "Compensation": {
+    "label": "Compensaciones"
+  },
+  "CompletedEvents": {
+    "label": "Eventos completos"
+  },
+  "ConceptCode": {
+    "label": "Concepto del anticipo"
+  },
+  "ConceptType": {
+    "label": "Tipo de descuento o recargo"
+  },
+  "ConstructionSavingsAccount": {
+    "label": "Ahorro AFC"
+  },
+  "ContractNumber": {
+    "label": "Número de contrato"
+  },
+  "ContractType": {
+    "label": "Tipo de contrato"
+  },
+  "Cooperative": {
+    "label": "Cooperativa"
+  },
+  "CorrectionConceptCode": {
+    "label": "Concepto de corrección",
+    "help": "Motivo por el que se corrige el documento."
+  },
+  "CountryCode": {
+    "label": "País"
+  },
+  "CoverageCode": {
+    "label": "Plan de cobertura"
+  },
+  "CreateAdjustmentNoteRequest.CreatedTime": {
+    "help": "Hora de creación de la nota de ajuste en formato HH:mm:ss."
+  },
+  "CreateAdjustmentNoteRequest.Observation": {
+    "help": "Agrega una observación de la nota de ajuste. No debe tener más de 500 caracteres."
+  },
+  "CreateAdjustmentNoteRequest.SupportDocumentNumber": {
+    "help": "Número del documento soporte al que se le hará la nota de ajuste."
+  },
+  "CreateCreditNoteCurrency.ExchangeRate": {
+    "help": "Cuántos pesos vale una unidad de la moneda extranjera (TRM)."
+  },
+  "CreateCreditNoteCurrency.ExchangeRateDate": {
+    "help": "Día en que se fijó la tasa de cambio. No puede ser futura; si se omite, se usa la fecha de emisión."
+  },
+  "CreateCreditNoteCurrency.Type": {
+    "help": "Código internacional de la moneda, por ejemplo USD. No puede ser COP."
+  },
+  "CreateCreditNoteRequest.BillNumber": {
+    "help": "Factura que corrige la nota crédito. Solo puedes omitirla cuando el tipo de operación es 22 (sin referencia a una factura)."
+  },
+  "CreateCreditNoteRequest.BillingPeriod": {
+    "help": "Rango de fechas que cubre la nota. Obligatorio cuando el tipo de operación es 22 (sin referencia a una factura)."
+  },
+  "CreateCreditNoteRequest.Customer": {
+    "help": "Cliente de la nota crédito. Si se omite, se usan los datos de la factura original."
+  },
+  "CreateCreditNoteRequest.CustomizationId": {
+    "help": "Si la nota hace referencia o no a una factura electrónica. Por defecto es 20."
+  },
+  "CreateCreditNoteRequest.Observation": {
+    "help": "Agrega una observación a la nota crédito. No debe tener más de 500 caracteres."
+  },
+  "CreateDebitNoteRequest.BillNumber": {
+    "help": "Factura que corrige la nota débito. Solo puedes omitirla cuando el tipo de operación es 32 (sin referencia a una factura)."
+  },
+  "CreateDebitNoteRequest.BillingPeriod": {
+    "help": "Rango de fechas que cubre la nota. Obligatorio cuando el tipo de operación es 32 (sin referencia a una factura)."
+  },
+  "CreateDebitNoteRequest.CreatedTime": {
+    "help": "Hora de creación de la nota débito en formato HH:mm:ss."
+  },
+  "CreateDebitNoteRequest.Customer": {
+    "help": "Cliente de la nota débito. Si se omite, Factus toma los datos de la factura relacionada."
+  },
+  "CreateDebitNoteRequest.CustomizationId": {
+    "help": "Si la nota hace referencia o no a una factura electrónica. Por defecto es 30."
+  },
+  "CreateDebitNoteRequest.Observation": {
+    "help": "Agrega una observación a la nota débito. No debe tener más de 500 caracteres."
+  },
+  "CreateInvoiceAllowanceCharge.Amount": {
+    "help": "Valor del descuento o recargo aplicado (máximo dos decimales)."
+  },
+  "CreateInvoiceAllowanceCharge.BaseAmount": {
+    "help": "Base sobre la cual se calcula el descuento o recargo (máximo dos decimales)."
+  },
+  "CreateInvoiceAllowanceCharge.ConceptType": {
+    "help": "Código que clasifica el descuento o recargo."
+  },
+  "CreateInvoiceAllowanceCharge.IsSurcharge": {
+    "help": "«Sí» suma el valor como recargo; «No» lo resta como descuento."
+  },
+  "CreateInvoiceAllowanceCharge.Reason": {
+    "help": "Razón por la cual se está haciendo el descuento o recargo."
+  },
+  "CreateInvoiceBillingPeriod.EndDate": {
+    "help": "Fecha de fin del periodo de facturación en formato YYYY-MM-DD."
+  },
+  "CreateInvoiceBillingPeriod.EndTime": {
+    "help": "Hora de fin del periodo de facturación en formato HH:mm:ss."
+  },
+  "CreateInvoiceBillingPeriod.StartDate": {
+    "help": "Fecha de inicio del periodo de facturación en formato YYYY-MM-DD."
+  },
+  "CreateInvoiceBillingPeriod.StartTime": {
+    "help": "Hora de inicio del periodo de facturación en formato HH:mm:ss."
+  },
+  "CreateInvoiceCustomer.Address": {
+    "help": "Dirección del cliente."
+  },
+  "CreateInvoiceCustomer.CountryCode": {
+    "help": "Código del país del cliente."
+  },
+  "CreateInvoiceCustomer.Dv": {
+    "help": "Dígito que acompaña al NIT. Si lo dejas vacío, Factus lo calcula."
+  },
+  "CreateInvoiceCustomer.Email": {
+    "help": "Correo electrónico del cliente."
+  },
+  "CreateInvoiceCustomer.Identification": {
+    "help": "Número de identificación del cliente. Si es un NIT, escríbelo sin guion ni dígito de verificación."
+  },
+  "CreateInvoiceCustomer.MunicipalityCode": {
+    "help": "Municipio del cliente. Solo aplica si está en Colombia."
+  },
+  "CreateInvoiceCustomer.Names": {
+    "help": "Nombre completo de la persona. Obligatorio cuando el tipo de organización es 2 (persona natural)."
+  },
+  "CreateInvoiceCustomer.Phone": {
+    "help": "Número de teléfono del cliente."
+  },
+  "CreateInvoiceEstablishment.Address": {
+    "help": "Dirección del establecimiento."
+  },
+  "CreateInvoiceEstablishment.Email": {
+    "help": "Correo electrónico del establecimiento."
+  },
+  "CreateInvoiceEstablishment.MunicipalityCode": {
+    "help": "Código que corresponda al municipio donde se encuentra el establecimiento."
+  },
+  "CreateInvoiceEstablishment.Name": {
+    "label": "Nombre del establecimiento",
+    "help": "Nombre del establecimiento."
+  },
+  "CreateInvoiceEstablishment.PhoneNumber": {
+    "help": "Número telefónico del establecimiento."
+  },
+  "CreateInvoiceItem.AdditionalProperties": {
+    "help": "Datos que piden otras entidades, como la matrícula inmobiliaria, o los del transporte de carga. Agrega una entrada por cada dato."
+  },
+  "CreateInvoiceItem.BrandNames": {
+    "help": "Marcas del producto: hasta 3, de máximo 100 caracteres. En exportaciones la DIAN avisa si falta, pero no rechaza."
+  },
+  "CreateInvoiceItem.CodeReference": {
+    "help": "Código de referencia del producto o servicio."
+  },
+  "CreateInvoiceItem.CollectionConceptCode": {
+    "help": "Obligatorio para SS-Recaudo: COP (copago), CUO (cuota moderadora) o PAC (pagos compartidos en planes voluntarios)."
+  },
+  "CreateInvoiceItem.CommercialSample": {
+    "help": "Úsalo cuando el producto se entrega gratis, como una muestra u obsequio. Los impuestos se calculan sobre el precio de referencia que indiques aquí."
+  },
+  "CreateInvoiceItem.DiscountAmount": {
+    "help": "Descuento de este producto en pesos, con máximo dos decimales. Usa este campo o el porcentaje."
+  },
+  "CreateInvoiceItem.DiscountRate": {
+    "help": "Porcentaje de descuento de este producto, con máximo dos decimales. Usa este campo o el descuento en valor."
+  },
+  "CreateInvoiceItem.Mandate": {
+    "help": "Persona o empresa en cuyo nombre recibes el dinero. Obligatorio cuando el tipo de ingreso es 1 en mandatos y SS-Recaudo."
+  },
+  "CreateInvoiceItem.ModelNames": {
+    "help": "Modelos del producto: hasta 3, de máximo 100 caracteres. En exportaciones la DIAN avisa si falta, pero no rechaza."
+  },
+  "CreateInvoiceItem.Name": {
+    "label": "Nombre del producto",
+    "help": "Nombre del producto o servicio."
+  },
+  "CreateInvoiceItem.Note": {
+    "help": "Añade información adicional del producto o servicio."
+  },
+  "CreateInvoiceItem.Period": {
+    "help": "Cuándo se compró el producto. Solo aplica a documentos soporte. Si se omite, se usa la fecha actual."
+  },
+  "CreateInvoiceItem.Price": {
+    "help": "Precio de una unidad, sin impuestos ni descuentos. Máximo dos decimales."
+  },
+  "CreateInvoiceItem.Quantity": {
+    "help": "Cantidad del producto o servicio (máximo dos decimales)."
+  },
+  "CreateInvoiceItem.SchemeId": {
+    "help": "0 es ingreso propio y 1 es ingreso recibido para terceros. Obligatorio en operaciones de mandatos, transporte y SS-Recaudo."
+  },
+  "CreateInvoiceItem.SellerIdentification": {
+    "help": "Código interno con el que el vendedor maneja el producto, por ejemplo su SKU. Le permite al comprador cruzarlo con su inventario."
+  },
+  "CreateInvoiceItem.StandardCode": {
+    "help": "Estándar al que pertenece el código del producto. 999 es el que define cada contribuyente."
+  },
+  "CreateInvoiceItem.Taxes": {
+    "help": "Impuestos del producto. Agrega una entrada por cada impuesto."
+  },
+  "CreateInvoiceItem.UnitMeasureCode": {
+    "help": "Unidad en la que se mide la cantidad: unidad, kilogramo, hora, etc."
+  },
+  "CreateInvoiceItem.WithholdingTaxes": {
+    "help": "Retenciones que tú mismo te aplicas como contribuyente, no las que te hace otra empresa. Agrega una entrada por cada una."
+  },
+  "CreateInvoiceItemAdditionalProperty.Code": {
+    "label": "Dato de transporte",
+    "help": "Dato del transporte de carga: 01 consecutivo RNDC, 02 consecutivo interno, 03 valor del flete. Para otros datos usa el nombre de la característica."
+  },
+  "CreateInvoiceItemAdditionalProperty.Name": {
+    "label": "Nombre de la característica",
+    "help": "Nombre de la característica que se informa, por ejemplo MatriculaInmobiliaria o Uso Vehículo (máximo 500 caracteres)."
+  },
+  "CreateInvoiceItemAdditionalProperty.Quantity": {
+    "help": "Cantidad asociada a la característica. Obligatoria si eliges una unidad de medida."
+  },
+  "CreateInvoiceItemAdditionalProperty.UnitMeasureCode": {
+    "help": "Unidad en la que está la cantidad. En transporte se acepta KGM (kilogramos) o GLL (galones)."
+  },
+  "CreateInvoiceItemAdditionalProperty.Value": {
+    "help": "Valor de la característica, por ejemplo 123456789 o Particular (máximo 500 caracteres)."
+  },
+  "CreateInvoiceItemCommercialSample.ReferencePrice": {
+    "help": "Valor sobre el que se calculan los impuestos, porque no hay un precio de venta. Máximo dos decimales."
+  },
+  "CreateInvoiceItemCommercialSample.ReferencePriceType": {
+    "help": "De dónde sale el precio de referencia: valor comercial, valor en inventarios u otro valor."
+  },
+  "CreateInvoiceItemMandate.Identification": {
+    "help": "Número de identificación del mandante."
+  },
+  "CreateInvoiceItemSellerIdentification.Code": {
+    "help": "Código del vendedor para el producto o servicio (máximo 50 caracteres)."
+  },
+  "CreateInvoiceItemSellerIdentification.ExtendedCode": {
+    "help": "Código del vendedor para una variante o subespecificación del producto, por ejemplo talla, color o presentación (máximo 50 caracteres)."
+  },
+  "CreateInvoiceItemTax.Code": {
+    "label": "Impuesto",
+    "help": "Código del impuesto aplicado al producto o servicio."
+  },
+  "CreateInvoiceItemTax.IsExcluded": {
+    "help": "Elige «Sí» cuando el producto está excluido de impuestos."
+  },
+  "CreateInvoiceItemTax.Rate": {
+    "help": "Porcentaje del impuesto, por ejemplo 19.00. Déjalo vacío si el producto está excluido."
+  },
+  "CreateInvoiceItemWithholdingTax.Code": {
+    "label": "Retención",
+    "help": "Código de la retención aplicada al producto o servicio."
+  },
+  "CreateInvoiceItemWithholdingTax.Rate": {
+    "help": "Porcentaje de la retención aplicada al producto o servicio (máximo dos decimales)."
+  },
+  "CreateInvoiceOrderReference.IssueDate": {
+    "help": "Fecha de emisión de la orden."
+  },
+  "CreateInvoiceOrderReference.ReferenceCode": {
+    "label": "Número de la orden",
+    "help": "Número de la orden que emitió el cliente."
+  },
+  "CreateInvoicePaymentDetail.Amount": {
+    "label": "Valor pagado",
+    "help": "Monto pagado por ese medio y método de pago."
+  },
+  "CreateInvoicePaymentDetail.DueDate": {
+    "help": "Día en que vence el pago. Obligatoria cuando la forma de pago es 2 (crédito)."
+  },
+  "CreateInvoicePaymentDetail.PaymentForm": {
+    "help": "1 es de contado y 2 es a crédito. A crédito debes indicar la fecha de vencimiento."
+  },
+  "CreateInvoicePaymentDetail.PaymentMethodCode": {
+    "help": "Medio con el que se paga: efectivo, consignación, tarjeta, etc."
+  },
+  "CreateInvoicePaymentDetail.ReferenceCode": {
+    "label": "Referencia del pago",
+    "help": "Referencia con la que identificas el pago, por ejemplo el número del comprobante."
+  },
+  "CreateInvoicePrepaymentDetail.Amount": {
+    "label": "Valor del anticipo",
+    "help": "Monto del anticipo."
+  },
+  "CreateInvoicePrepaymentDetail.ConceptCode": {
+    "help": "Código del concepto del anticipo o recaudo previo. Requerido para SS-CUFE y SS-Reporte."
+  },
+  "CreateInvoicePrepaymentDetail.Note": {
+    "help": "Nota adicional sobre el anticipo. No debe exceder los 5000 caracteres."
+  },
+  "CreateInvoicePrepaymentDetail.ReceivedDate": {
+    "help": "Fecha en que se recibió el anticipo en formato YYYY-MM-DD."
+  },
+  "CreateInvoicePrepaymentDetail.ReferenceCode": {
+    "label": "Referencia del anticipo",
+    "help": "Referencia con la que identificas el anticipo."
+  },
+  "CreateInvoiceRelatedDocument.Code": {
+    "label": "Código del tipo de documento",
+    "help": "Tipo del documento al que se hace referencia, según la codificación de tu empresa."
+  },
+  "CreateInvoiceRelatedDocument.IssueDate": {
+    "help": "Fecha de emisión del documento referenciado en formato YYYY-MM-DD."
+  },
+  "CreateInvoiceRelatedDocument.Number": {
+    "help": "Prefijo y número del documento referenciado."
+  },
+  "CreateInvoiceRequest.CreatedTime": {
+    "help": "Hora de creación de la factura en formato HH:mm:ss."
+  },
+  "CreateInvoiceRequest.Customer": {
+    "help": "A quién se le emite la factura."
+  },
+  "CreateInvoiceRequest.Document": {
+    "label": "Tipo de factura",
+    "help": "Clase de factura: de venta, de exportación, de contingencia, etc. Si se omite, Factus usa 01 (factura electrónica de venta)."
+  },
+  "CreateInvoiceRequest.Observation": {
+    "help": "Agrega una observación a la factura. No debe tener más de 500 caracteres."
+  },
+  "CreateInvoiceRequest.OperationType": {
+    "help": "Naturaleza de la operación. 10 es la estándar; mandatos, transporte y salud piden datos adicionales."
+  },
+  "CreateInvoiceRequest.SendEmail": {
+    "help": "Si Factus envía la factura al correo del cliente. Elige «No» si el envío lo haces por tu cuenta."
+  },
+  "CreateNumberingRangeRequest.Current": {
+    "help": "Consecutivo desde el que se empezará a numerar."
+  },
+  "CreateNumberingRangeRequest.Document": {
+    "help": "Clase de documento que se numerará con este rango."
+  },
+  "CreateNumberingRangeRequest.Prefix": {
+    "help": "Letras o números que van antes del consecutivo, por ejemplo SETP. Máximo 4 caracteres."
+  },
+  "CreatePayrollAccruals.Advance": {
+    "help": "Anticipos de nómina pagados al trabajador."
+  },
+  "CreatePayrollAccruals.Allowances": {
+    "help": "Ayudas o apoyos económicos al trabajador."
+  },
+  "CreatePayrollAccruals.Bonuses": {
+    "help": "Bonificaciones pagadas al trabajador. Agrega una entrada por cada una."
+  },
+  "CreatePayrollAccruals.ClothingAllowance": {
+    "help": "Dotación que recibe el trabajador."
+  },
+  "CreatePayrollAccruals.Commissions": {
+    "help": "Comisiones realizadas por el trabajador."
+  },
+  "CreatePayrollAccruals.Compensation": {
+    "help": "Compensaciones al trabajador."
+  },
+  "CreatePayrollAccruals.Incapacity": {
+    "help": "Días en que el trabajador estuvo incapacitado."
+  },
+  "CreatePayrollAccruals.Leave": {
+    "help": "Licencias que tuvo el trabajador, como la de maternidad o paternidad."
+  },
+  "CreatePayrollAccruals.LegalStrike": {
+    "help": "Días de huelga legal. No llevan valor."
+  },
+  "CreatePayrollAccruals.OtherConcepts": {
+    "help": "Otros conceptos de pago fijos o variables al trabajador en dinero o especie."
+  },
+  "CreatePayrollAccruals.Overtime": {
+    "help": "Horas extra y recargos nocturnos, dominicales o festivos. Agrega una entrada por cada uno."
+  },
+  "CreatePayrollAccruals.Reimbursement": {
+    "help": "Devolución al trabajador por una deducción mal hecha."
+  },
+  "CreatePayrollAccruals.RetroactivePay": {
+    "help": "Valor acordado con el trabajador por su retiro."
+  },
+  "CreatePayrollAccruals.Salary": {
+    "help": "Sueldo básico que recibe el trabajador en el período."
+  },
+  "CreatePayrollAccruals.SalaryBonus": {
+    "help": "Bonos electrónicos, cheques, vales o recargas (EPCTV) que recibe el trabajador."
+  },
+  "CreatePayrollAccruals.ServiceBonus": {
+    "help": "Prima pagada al trabajador."
+  },
+  "CreatePayrollAccruals.Severance": {
+    "help": "Indemnización pagada al trabajador."
+  },
+  "CreatePayrollAccruals.SeveranceFund": {
+    "help": "Cesantías e intereses de cesantías. Agrega una entrada por cada concepto."
+  },
+  "CreatePayrollAccruals.SustenanceSupport": {
+    "help": "Apoyo de sostenimiento no salarial que un patrocinador paga a un practicante durante su etapa lectiva y práctica."
+  },
+  "CreatePayrollAccruals.Telework": {
+    "help": "Pago al trabajador por teletrabajo."
+  },
+  "CreatePayrollAccruals.ThirdPartyPayment": {
+    "help": "Pagos de terceros al trabajador."
+  },
+  "CreatePayrollAccruals.TransportationAllowance": {
+    "help": "Auxilios de transporte."
+  },
+  "CreatePayrollAccruals.Vacation": {
+    "help": "Vacaciones disfrutadas o compensadas en dinero."
+  },
+  "CreatePayrollAdjustmentNoteRequest.NumberingRangeId": {
+    "help": "Rango del que sale el número del ajuste. Obligatorio solo si tienes varios activos. El ID aparece en «Rangos de nómina»."
+  },
+  "CreatePayrollAdjustmentNoteRequest.PayrollNumber": {
+    "help": "Nómina electrónica que quieres eliminar."
+  },
+  "CreatePayrollAdjustmentNoteRequest.ReferenceCode": {
+    "help": "Identificador que asignas a la nómina de eliminación. Guárdalo: sirve para borrarla si no se valida."
+  },
+  "CreatePayrollDeductions.Advance": {
+    "help": "Anticipos que ya recibió el trabajador y ahora se le descuentan."
+  },
+  "CreatePayrollDeductions.ConstructionSavingsAccount": {
+    "help": "Aporte del trabajador a una cuenta AFC (Ahorro para el Fomento a la Construcción)."
+  },
+  "CreatePayrollDeductions.Cooperative": {
+    "help": "Cuotas o aportes del empleado a cooperativas legalmente constituidas."
+  },
+  "CreatePayrollDeductions.Debt": {
+    "help": "Deuda del trabajador con la empresa."
+  },
+  "CreatePayrollDeductions.Education": {
+    "help": "Servicios educativos que el trabajador autorizó descontar."
+  },
+  "CreatePayrollDeductions.Garnishment": {
+    "help": "Embargos fiscales."
+  },
+  "CreatePayrollDeductions.Health": {
+    "label": "Salud",
+    "help": "Aporte a salud que se le descuenta al trabajador."
+  },
+  "CreatePayrollDeductions.OtherDeductions": {
+    "help": "Otras deducciones de la nómina."
+  },
+  "CreatePayrollDeductions.PayrollLoan": {
+    "help": "Libranzas (créditos otorgados mediante entidad financiera)."
+  },
+  "CreatePayrollDeductions.Pension": {
+    "help": "Aporte a pensión que se le descuenta al trabajador."
+  },
+  "CreatePayrollDeductions.PensionSolidarityFund": {
+    "help": "Aporte obligatorio cuando el sueldo es igual o superior a 4 salarios mínimos."
+  },
+  "CreatePayrollDeductions.Reimbursement": {
+    "help": "Devolución del trabajador por un pago mal hecho en otra nómina."
+  },
+  "CreatePayrollDeductions.Sanctions": {
+    "help": "Sanciones impuestas al trabajador."
+  },
+  "CreatePayrollDeductions.SupplementaryHealthPlan": {
+    "help": "Plan complementario que el trabajador autorizó descontar."
+  },
+  "CreatePayrollDeductions.ThirdPartyDeduction": {
+    "help": "Pagos del trabajador a un tercero."
+  },
+  "CreatePayrollDeductions.UnionDues": {
+    "help": "Cuotas que el trabajador paga a sus sindicatos."
+  },
+  "CreatePayrollDeductions.VoluntaryPensionContribution": {
+    "help": "Aporte voluntario del trabajador a pensión."
+  },
+  "CreatePayrollDeductions.WithholdingTax": {
+    "help": "Retención en la fuente que se le practica al trabajador."
+  },
+  "CreatePayrollNumberingRangeRequest.Current": {
+    "help": "Consecutivo desde el que se empezará a numerar."
+  },
+  "CreatePayrollNumberingRangeRequest.Document": {
+    "help": "Clase de documento de nómina que se numerará con este rango."
+  },
+  "CreatePayrollPayment.AccountNumber": {
+    "help": "Cuenta que recibe el pago. Obligatorio con los métodos de pago 42, 47 y 98."
+  },
+  "CreatePayrollPayment.AccountType": {
+    "help": "Clase de cuenta del trabajador. Obligatorio con los métodos de pago 42, 47 y 98."
+  },
+  "CreatePayrollPayment.BankName": {
+    "help": "Banco al que se transfirió. Obligatorio con los métodos de pago 42 (consignación), 47 (transferencia) y 98 (Nequi, Daviplata y similares)."
+  },
+  "CreatePayrollPayment.PaymentDates": {
+    "help": "Todos los días en que se le pagó al trabajador dentro del mes. Si el pago es quincenal o semanal, agrega una fecha por cada pago."
+  },
+  "CreatePayrollPayment.PaymentMethodCode": {
+    "help": "Medio con el que se paga la nómina. Con 42, 47 o 98 debes indicar banco, tipo y número de cuenta."
+  },
+  "CreatePayrollRequest.Accruals": {
+    "help": "Todo lo que gana el trabajador en el período: sueldo, horas extra, auxilios, etc."
+  },
+  "CreatePayrollRequest.Deductions": {
+    "help": "Lo que se le descuenta al trabajador: salud, pensión, libranzas, etc."
+  },
+  "CreatePayrollRequest.NumberingRangeId": {
+    "help": "Rango del que sale el número de la nómina. Obligatorio solo si tienes varios activos. El ID aparece en «Rangos de nómina»."
+  },
+  "CreatePayrollRequest.Observation": {
+    "help": "Observación sobre la nómina. Campo de texto libre."
+  },
+  "CreatePayrollRequest.Payment": {
+    "help": "Cómo y cuándo se le pagó al trabajador."
+  },
+  "CreatePayrollRequest.SettlementPeriod": {
+    "help": "Mes, año y periodicidad que cubre la nómina."
+  },
+  "CreatePayrollRequest.Worker": {
+    "help": "Datos personales y laborales de quien recibe el pago."
+  },
+  "CreatePayrollSettlementPeriod.Month": {
+    "help": "Número del mes que se liquida, de 1 a 12."
+  },
+  "CreatePayrollSettlementPeriod.PayrollPeriodCode": {
+    "help": "Cada cuánto se paga: semanal, quincenal, mensual, etc."
+  },
+  "CreatePayrollSettlementPeriod.Year": {
+    "help": "Año en el cual se hace la liquidación de la nómina."
+  },
+  "CreatePayrollWorker.Address": {
+    "help": "Dirección del trabajador donde se encontraba el trabajador en el mes reportado."
+  },
+  "CreatePayrollWorker.ContractType": {
+    "help": "Clase de contrato: término fijo, indefinido, obra o labor, etc."
+  },
+  "CreatePayrollWorker.CountryCode": {
+    "help": "Código del país donde el trabajador estuvo en el periodo de la nómina."
+  },
+  "CreatePayrollWorker.DaysWorked": {
+    "help": "Cantidad de días laborados durante el periodo de pago."
+  },
+  "CreatePayrollWorker.EmployeeCode": {
+    "help": "Código interno del trabajador en la empresa."
+  },
+  "CreatePayrollWorker.EntryDate": {
+    "help": "Día en que el trabajador se vinculó. Si ingresó varias veces en el mes, usa la primera fecha."
+  },
+  "CreatePayrollWorker.FirstName": {
+    "help": "Primer nombre del trabajador."
+  },
+  "CreatePayrollWorker.FirstSurname": {
+    "help": "Primer apellido del trabajador."
+  },
+  "CreatePayrollWorker.HasHighRisk": {
+    "help": "Si el trabajador hizo en el período alguna actividad de alto riesgo según el Decreto 2090 de 2003."
+  },
+  "CreatePayrollWorker.HasIntegralSalary": {
+    "help": "Indica si el trabajador tiene un salario integral."
+  },
+  "CreatePayrollWorker.IdentificationDocumentCode": {
+    "help": "Clase de documento con el que se identifica el trabajador."
+  },
+  "CreatePayrollWorker.IdentificationNumber": {
+    "help": "Número de identificación del documento del trabajador."
+  },
+  "CreatePayrollWorker.MunicipalityCode": {
+    "help": "Municipio donde estuvo el trabajador durante el período. Obligatorio si el país es Colombia."
+  },
+  "CreatePayrollWorker.OtherNames": {
+    "help": "Otros nombres del trabajador."
+  },
+  "CreatePayrollWorker.RetirementDate": {
+    "help": "Día del retiro. Se informa solo en el mes en que ocurre; si hubo varios, usa la última fecha."
+  },
+  "CreatePayrollWorker.Salary": {
+    "help": "Valor del sueldo base que se le paga al trabajador."
+  },
+  "CreatePayrollWorker.SecondSurname": {
+    "help": "Segundo apellido del trabajador."
+  },
+  "CreatePayrollWorker.WorkerSubtype": {
+    "help": "Código que precisa la clase de trabajador, por ejemplo si es pensionado activo."
+  },
+  "CreatePayrollWorker.WorkerTypeCode": {
+    "help": "Código que indica la clase de trabajador: dependiente, aprendiz, etc."
+  },
+  "CreateSupportDocumentItemPeriod.GenerationMode": {
+    "help": "Forma de generación del documento soporte: 1 por operación (la compra se hizo el mismo día) o 2 acumulado semanal (compras de días anteriores)."
+  },
+  "CreateSupportDocumentItemPeriod.StartDate": {
+    "help": "Día de la compra. Obligatoria en el acumulado semanal; no puede ser futura y la DIAN espera que esté dentro de los últimos 6 días."
+  },
+  "CreateSupportDocumentProvider.Address": {
+    "help": "Dirección del proveedor."
+  },
+  "CreateSupportDocumentProvider.CountryCode": {
+    "help": "Código del país del proveedor."
+  },
+  "CreateSupportDocumentProvider.Dv": {
+    "help": "Dígito que acompaña al NIT del proveedor. Si lo dejas vacío, Factus lo calcula."
+  },
+  "CreateSupportDocumentProvider.Email": {
+    "help": "Dirección del correo electrónico del proveedor."
+  },
+  "CreateSupportDocumentProvider.Identification": {
+    "help": "Número de identificación del proveedor."
+  },
+  "CreateSupportDocumentProvider.MunicipalityCode": {
+    "help": "Municipio del proveedor. Solo aplica si está en Colombia."
+  },
+  "CreateSupportDocumentProvider.Names": {
+    "help": "Nombre completo de la persona. Obligatorio cuando el tipo de organización es 2 (persona natural)."
+  },
+  "CreateSupportDocumentProvider.Phone": {
+    "help": "Número de teléfono del proveedor."
+  },
+  "CreateSupportDocumentRequest.CreatedTime": {
+    "help": "Hora de creación del documento soporte en formato HH:mm:ss."
+  },
+  "CreateSupportDocumentRequest.Observation": {
+    "help": "Agrega una observación del documento soporte. No debe tener más de 500 caracteres."
+  },
+  "CreatedAt": {
+    "label": "Fecha de creación"
+  },
+  "CreatedAtEndDate": {
+    "label": "Creado hasta",
+    "help": "Muestra los documentos creados hasta este día."
+  },
+  "CreatedAtStartDate": {
+    "label": "Creado desde",
+    "help": "Muestra los documentos creados desde este día."
+  },
+  "CreatedTime": {
+    "label": "Hora de creación"
+  },
+  "Cufe": {
+    "label": "CUFE"
+  },
+  "Currency": {
+    "label": "Moneda extranjera",
+    "help": "Muestra los totales en otra moneda en el PDF y la informa a la DIAN en el XML. Los valores se siguen enviando en pesos."
+  },
+  "Current": {
+    "label": "Consecutivo actual"
+  },
+  "Customer": {
+    "label": "Cliente",
+    "help": "A quién se le factura. En las notas débito puedes omitirlo y Factus toma el cliente de la factura relacionada."
+  },
+  "CustomizationId": {
+    "label": "Tipo de operación"
+  },
+  "DaysWorked": {
+    "label": "Días trabajados"
+  },
+  "Debt": {
+    "label": "Deuda"
+  },
+  "DeductionTypeCode": {
+    "label": "Tipo",
+    "help": "Variante de esta deducción. Si no tiene tabla de códigos, el valor por defecto es 1."
+  },
+  "Deductions": {
+    "label": "Deducciones"
+  },
+  "DeletedAt": {
+    "label": "Eliminado"
+  },
+  "Description": {
+    "label": "Descripción"
+  },
+  "DiscountAmount": {
+    "label": "Descuento (valor)"
+  },
+  "DiscountRate": {
+    "label": "Descuento (%)"
+  },
+  "Document": {
+    "label": "Tipo de documento"
+  },
+  "DocumentName": {
+    "label": "Documento"
+  },
+  "DueDate": {
+    "label": "Fecha de vencimiento"
+  },
+  "Dv": {
+    "label": "Dígito de verificación"
+  },
+  "EconomicActivity": {
+    "label": "Actividad económica"
+  },
+  "Education": {
+    "label": "Educación"
+  },
+  "Email": {
+    "label": "Correo electrónico"
+  },
+  "EmployeeCode": {
+    "label": "Código interno"
+  },
+  "EndDate": {
+    "label": "Fecha de fin"
+  },
+  "EndTime": {
+    "label": "Hora de fin"
+  },
+  "EntryDate": {
+    "label": "Fecha de ingreso"
+  },
+  "Errors": {
+    "label": "Errores"
+  },
+  "Establishment": {
+    "label": "Establecimiento",
+    "help": "Úsalo cuando manejes más de un establecimiento y quieras que sus datos salgan en el documento. Si lo agregas, llena sus campos."
+  },
+  "ExchangeRate": {
+    "label": "Tasa de cambio"
+  },
+  "ExchangeRateDate": {
+    "label": "Fecha de la tasa de cambio"
+  },
+  "ExtendedCode": {
+    "label": "Código de la variante"
+  },
+  "FactusBeneficiary.IdentificationDocumentCode": {
+    "help": "Tipo de documento del paciente, según los códigos del sector salud."
+  },
+  "FactusBeneficiary.IdentificationNumber": {
+    "help": "Documento del paciente. Obligatorio, salvo que el tipo de identificación sea SI, MS o AS."
+  },
+  "FactusBeneficiary.Names": {
+    "help": "Nombres del paciente."
+  },
+  "FactusBeneficiary.Surnames": {
+    "help": "Apellidos del paciente."
+  },
+  "UpdateCompanyRequest.Address": {
+    "help": "Dirección de la empresa."
+  },
+  "UpdateCompanyRequest.EconomicActivity": {
+    "help": "Código CIIU de la actividad principal, como aparece en el RUT."
+  },
+  "UpdateCompanyRequest.Email": {
+    "help": "Correo de contacto de la empresa."
+  },
+  "UpdateCompanyRequest.MunicipalityCode": {
+    "help": "Municipio donde está la empresa."
+  },
+  "UpdateCompanyRequest.Names": {
+    "help": "Nombres del titular, cuando es persona natural."
+  },
+  "UpdateCompanyRequest.Phone": {
+    "help": "Teléfono de la empresa."
+  },
+  "UpdateCompanyRequest.RegistrationCode": {
+    "help": "Número de la matrícula mercantil en la cámara de comercio."
+  },
+  "UpdateCompanyRequest.Surnames": {
+    "help": "Apellidos del titular, cuando es persona natural."
+  },
+  "FactusHealth.ContractNumber": {
+    "help": "Contrato con la entidad pagadora. Si no hay contrato, elige la causal sin contrato."
+  },
+  "FactusHealth.CoverageCode": {
+    "help": "Código del plan de cobertura en salud."
+  },
+  "FactusHealth.PaymentMethodCode": {
+    "help": "Código del método de pago en salud."
+  },
+  "FactusHealth.PolicyNumber": {
+    "help": "Número de póliza. Requerido cuando el plan de cobertura corresponde a una póliza (SOAT, ARL, etc.)."
+  },
+  "FactusHealth.ProviderCode": {
+    "help": "Código del prestador de servicios de salud (IPS/EPS)."
+  },
+  "FactusHealth.WithoutContractCode": {
+    "help": "Motivo por el que se factura sin contrato. Obligatorio cuando no hay número de contrato."
+  },
+  "FactusNumberingRangeListFilter.Document": {
+    "help": "Muestra los rangos de esa clase de documento."
+  },
+  "FactusNumberingRangeListFilter.Id": {
+    "help": "Muestra solo el rango con ese ID."
+  },
+  "FactusNumberingRangeListFilter.IsActive": {
+    "help": "Muestra los rangos activos o los inactivos."
+  },
+  "FactusNumberingRangeListFilter.TechnicalKey": {
+    "help": "Clave que la DIAN asigna al rango y que se usa para calcular el CUFE."
+  },
+  "FactusPayrollNumberingRangeListFilter.Code": {
+    "label": "Código del documento",
+    "help": "Muestra los rangos con ese código de documento."
+  },
+  "FactusPayrollNumberingRangeListFilter.IsEnabled": {
+    "help": "Muestra los rangos habilitados o los deshabilitados."
+  },
+  "FactusRadianEventRequest.Dv": {
+    "help": "Dígito de verificación. Obligatorio si la persona se identifica con NIT."
+  },
+  "FactusRadianEventRequest.FirstName": {
+    "label": "Nombres",
+    "help": "Nombres de quien emite el evento."
+  },
+  "FactusRadianEventRequest.Identification": {
+    "help": "Número de identificación de quien emite el evento."
+  },
+  "FactusRadianEventRequest.JobTitle": {
+    "help": "Cargo que ocupa la persona en la empresa."
+  },
+  "FactusRadianEventRequest.LastName": {
+    "help": "Apellidos de quien emite el evento."
+  },
+  "FactusRadianEventRequest.OrganizationDepartment": {
+    "help": "Área de la empresa a la que pertenece el cargo."
+  },
+  "FactusReceivedBillsFilter.CompanyName": {
+    "help": "Muestra las facturas de la empresa con ese nombre."
+  },
+  "FactusReceivedBillsFilter.CompanyNit": {
+    "help": "Muestra las facturas de la empresa con ese NIT."
+  },
+  "FactusReceivedBillsFilter.CompletedEvents": {
+    "help": "1 muestra las que no tienen eventos pendientes y 0 las que sí."
+  },
+  "FactusReceivedBillsFilter.Cufe": {
+    "help": "Busca la factura por su código único."
+  },
+  "FactusReceivedBillsFilter.Id": {
+    "help": "ID de la factura electrónica recibida."
+  },
+  "FactusReceivedBillsFilter.IssueDate": {
+    "help": "Muestra las facturas emitidas ese día."
+  },
+  "FactusReceivedBillsFilter.Number": {
+    "help": "Muestra solo la factura con ese número."
+  },
+  "FactusReceptionEventRequest.ClaimConceptCode": {
+    "help": "Motivo por el que rechazas la factura. Solo se usa con el evento 031 (reclamo)."
+  },
+  "FactusReceptionEventRequest.Dv": {
+    "help": "Dígito de verificación. Obligatorio si la persona se identifica con NIT."
+  },
+  "FactusReceptionEventRequest.FirstName": {
+    "label": "Nombres",
+    "help": "Nombre de la persona."
+  },
+  "FactusReceptionEventRequest.Identification": {
+    "help": "Número de identificación de la persona."
+  },
+  "FactusReceptionEventRequest.JobTitle": {
+    "help": "Cargo que tiene la persona."
+  },
+  "FactusReceptionEventRequest.LastName": {
+    "help": "Apellidos de la persona."
+  },
+  "FactusReceptionEventRequest.OrganizationDepartment": {
+    "help": "Área de la empresa a la que pertenece el cargo."
+  },
+  "FactusReceptionUploadRequest.TrackId": {
+    "help": "Código único (CUFE) de la factura que te emitieron."
+  },
+  "FactusSendEmailRequest.Email": {
+    "help": "Correo que recibirá el documento."
+  },
+  "FactusSendEmailRequest.PdfBase64Encoded": {
+    "help": "Tu propio PDF codificado en Base64. Si lo dejas vacío, se envía el que genera Factus."
+  },
+  "FirstName": {
+    "label": "Primer nombre"
+  },
+  "FirstSurname": {
+    "label": "Primer apellido"
+  },
+  "From": {
+    "label": "Desde"
+  },
+  "Garnishment": {
+    "label": "Embargo fiscal"
+  },
+  "GenerationMode": {
+    "label": "Forma de generación"
+  },
+  "HasClaim": {
+    "label": "Con reclamo"
+  },
+  "HasHighRisk": {
+    "label": "Actividad de alto riesgo"
+  },
+  "HasIntegralSalary": {
+    "label": "Salario integral"
+  },
+  "Health": {
+    "label": "Datos de salud",
+    "help": "Datos del sector salud. Obligatorio para los tipos de operación SS-CUFE, SS-Reporte y SS-SinAporte."
+  },
+  "Id": {
+    "label": "ID"
+  },
+  "Identification": {
+    "label": "Número de identificación"
+  },
+  "IdentificationDocumentCode": {
+    "label": "Tipo de identificación",
+    "help": "Clase de documento con el que se identifica la persona o empresa: NIT, cédula, pasaporte, etc."
+  },
+  "IdentificationNumber": {
+    "label": "Número de identificación"
+  },
+  "ImportInvoiceRequest.Cufe": {
+    "help": "Código único de la factura que la DIAN ya validó. Son 96 caracteres hexadecimales."
+  },
+  "ImportInvoiceRequest.Number": {
+    "label": "Número de la factura",
+    "help": "Número completo con prefijo, por ejemplo SETP990001359."
+  },
+  "Incapacity": {
+    "label": "Incapacidades"
+  },
+  "IsActive": {
+    "label": "Activo"
+  },
+  "IsEnabled": {
+    "label": "Habilitado"
+  },
+  "IsExcluded": {
+    "label": "Excluido de impuestos"
+  },
+  "IsExpired": {
+    "label": "Vencido"
+  },
+  "IsExternal": {
+    "label": "Externo"
+  },
+  "IsNegotiableInstrument": {
+    "label": "Título valor"
+  },
+  "IsSurcharge": {
+    "label": "Es un recargo"
+  },
+  "IsValidated": {
+    "label": "Validado"
+  },
+  "IssueDate": {
+    "label": "Fecha de emisión"
+  },
+  "Items": {
+    "label": "Productos y servicios",
+    "help": "Productos o servicios del documento, uno por entrada. Se necesita al menos uno."
+  },
+  "JobTitle": {
+    "label": "Cargo"
+  },
+  "LastName": {
+    "label": "Apellidos"
+  },
+  "Leave": {
+    "label": "Licencias"
+  },
+  "LegalOrganizationCode": {
+    "label": "Tipo de organización",
+    "help": "1 es persona jurídica y pide la razón social; 2 es persona natural y pide los nombres."
+  },
+  "LegalStrike": {
+    "label": "Huelgas legales"
+  },
+  "Mandate": {
+    "label": "Mandante"
+  },
+  "ModelNames": {
+    "label": "Modelos"
+  },
+  "Month": {
+    "label": "Mes"
+  },
+  "MunicipalityCode": {
+    "label": "Municipio"
+  },
+  "Name": {
+    "label": "Nombre"
+  },
+  "Names": {
+    "label": "Nombres"
+  },
+  "Note": {
+    "label": "Nota"
+  },
+  "Number": {
+    "label": "Número"
+  },
+  "NumberingRangeId": {
+    "label": "ID del rango de numeración",
+    "help": "Rango del que sale el número del documento. Déjalo vacío si solo tienes uno activo; con varios es obligatorio. El ID aparece en «Rangos de facturación»."
+  },
+  "Observation": {
+    "label": "Observación"
+  },
+  "OperationType": {
+    "label": "Tipo de operación"
+  },
+  "OrderReference": {
+    "label": "Orden de pedido",
+    "help": "Orden de pedido del cliente que dio origen a la factura."
+  },
+  "OrganizationDepartment": {
+    "label": "Área o departamento"
+  },
+  "OtherConcepts": {
+    "label": "Otros conceptos"
+  },
+  "OtherDeductions": {
+    "label": "Otras deducciones"
+  },
+  "OtherNames": {
+    "label": "Otros nombres"
+  },
+  "Overtime": {
+    "label": "Horas extra y recargos"
+  },
+  "Payment": {
+    "label": "Pago"
+  },
+  "PaymentDates": {
+    "label": "Fechas de pago"
+  },
+  "PaymentDetails": {
+    "label": "Formas de pago",
+    "help": "Cómo se paga el documento. Agrega una entrada por cada medio de pago; la suma debe coincidir con el total."
+  },
+  "PaymentForm": {
+    "label": "Forma de pago"
+  },
+  "PaymentMethod": {
+    "label": "Método de pago"
+  },
+  "PaymentMethodCode": {
+    "label": "Método de pago"
+  },
+  "PayrollAccrualAmount.Amount": {
+    "help": "Valor pagado al trabajador por este concepto."
+  },
+  "PayrollAccrualDescribedAmount.Amount": {
+    "help": "Valor pagado al trabajador por este concepto."
+  },
+  "PayrollAccrualDescribedAmount.Description": {
+    "help": "Nombre del concepto para los demás pagos realizados al trabajador."
+  },
+  "PayrollAccrualPercentageAmount.Amount": {
+    "help": "Valor pagado de las cesantías o de sus intereses."
+  },
+  "PayrollAccrualPercentageAmount.Percentage": {
+    "help": "Porcentaje de intereses. Obligatorio cuando el tipo es 2 (intereses de cesantías)."
+  },
+  "PayrollAccrualQuantifiedAmount.Amount": {
+    "help": "Valor pagado al trabajador por este concepto. No se envía en las huelgas legales."
+  },
+  "PayrollAccrualQuantifiedAmount.EndDate": {
+    "help": "Último día del período al que corresponde el concepto."
+  },
+  "PayrollAccrualQuantifiedAmount.Quantity": {
+    "help": "Número de días a los que corresponde el concepto."
+  },
+  "PayrollAccrualQuantifiedAmount.StartDate": {
+    "help": "Primer día del período al que corresponde el concepto."
+  },
+  "PayrollDeductionAmount.Amount": {
+    "help": "Valor que se le descuenta al trabajador por este concepto."
+  },
+  "PayrollDeductionDescribedAmount.Amount": {
+    "help": "Valor que se le descuenta al trabajador."
+  },
+  "PayrollDeductionDescribedAmount.Description": {
+    "help": "Nombre de la libranza correspondiente a las cuotas que el empleado debe pagar."
+  },
+  "PayrollDeductionPercentageAmount.Amount": {
+    "help": "Valor que se le descuenta al trabajador por este concepto."
+  },
+  "PayrollDeductionPercentageAmount.Percentage": {
+    "help": "Porcentaje que paga el trabajador por este concepto."
+  },
+  "PayrollLoan": {
+    "label": "Libranzas"
+  },
+  "PayrollNumber": {
+    "label": "Número de la nómina"
+  },
+  "PayrollOvertime.AccrualTypeCode": {
+    "help": "Clase de hora extra o recargo: diurna, nocturna, dominical, etc."
+  },
+  "PayrollOvertime.Amount": {
+    "help": "Valor pagado por el tiempo de trabajo adicional."
+  },
+  "PayrollOvertime.EndDate": {
+    "help": "Cuándo terminaron las horas extra. Los ejemplos de Factus usan el formato AAAA-MM-DD HH:mm:ss."
+  },
+  "PayrollOvertime.Percentage": {
+    "help": "Porcentaje al cual corresponde el cálculo de la hora extra o recargo."
+  },
+  "PayrollOvertime.Quantity": {
+    "help": "Cantidad de horas realizadas por el trabajador. (Máximo dos decimales)"
+  },
+  "PayrollOvertime.StartDate": {
+    "help": "Cuándo empezaron las horas extra. Los ejemplos de Factus usan el formato AAAA-MM-DD HH:mm:ss."
+  },
+  "PayrollPeriodCode": {
+    "label": "Periodicidad"
+  },
+  "PdfBase64Encoded": {
+    "label": "PDF en Base64"
+  },
+  "Pension": {
+    "label": "Pensión"
+  },
+  "PensionSolidarityFund": {
+    "label": "Fondo de solidaridad pensional"
+  },
+  "PerPage": {
+    "label": "Resultados por página",
+    "help": "Cuántos documentos trae cada página. Por defecto son 10."
+  },
+  "Percentage": {
+    "label": "Porcentaje"
+  },
+  "Period": {
+    "label": "Fecha de adquisición"
+  },
+  "Phone": {
+    "label": "Teléfono"
+  },
+  "PhoneNumber": {
+    "label": "Teléfono"
+  },
+  "PolicyNumber": {
+    "label": "Número de póliza"
+  },
+  "Prefix": {
+    "label": "Prefijo",
+    "help": "Letras o números que van antes del consecutivo, por ejemplo SETP."
+  },
+  "PrepaymentDetails": {
+    "label": "Anticipos",
+    "help": "Anticipos que el cliente ya pagó. Agrega una entrada por cada uno."
+  },
+  "Price": {
+    "label": "Precio unitario"
+  },
+  "Provider": {
+    "label": "Proveedor",
+    "help": "A quién le compras el producto o servicio que sustenta el documento."
+  },
+  "ProviderCode": {
+    "label": "Código del prestador"
+  },
+  "Quantity": {
+    "label": "Cantidad"
+  },
+  "Rate": {
+    "label": "Tarifa (%)"
+  },
+  "Reason": {
+    "label": "Motivo"
+  },
+  "ReceivedDate": {
+    "label": "Fecha de recepción"
+  },
+  "ReferenceCode": {
+    "label": "Código de referencia",
+    "help": "Identificador que asignas al documento para reconocerlo y evitar duplicados. No se puede repetir."
+  },
+  "ReferencePrice": {
+    "label": "Precio de referencia"
+  },
+  "ReferencePriceType": {
+    "label": "Base del precio de referencia"
+  },
+  "RegistrationCode": {
+    "label": "Matrícula mercantil"
+  },
+  "Reimbursement": {
+    "label": "Reintegro"
+  },
+  "RelatedDocuments": {
+    "label": "Documentos relacionados",
+    "help": "Documentos a los que hace referencia la factura. Obligatorio cuando el tipo de factura es 03 (contingencia)."
+  },
+  "ResolutionNumber": {
+    "label": "Número de resolución",
+    "help": "Número de la resolución con la que la DIAN autorizó el rango."
+  },
+  "Responsibilities": {
+    "label": "Responsabilidades fiscales",
+    "help": "Códigos de responsabilidad fiscal del RUT, por ejemplo O-13. Si se omiten, Factus usa R-99-PN (no aplica)."
+  },
+  "RetirementDate": {
+    "label": "Fecha de retiro"
+  },
+  "RetroactivePay": {
+    "label": "Pago por retiro"
+  },
+  "Salary": {
+    "label": "Sueldo"
+  },
+  "SalaryBonus": {
+    "label": "Bonos EPCTV"
+  },
+  "Sanctions": {
+    "label": "Sanciones"
+  },
+  "SchemeId": {
+    "label": "Tipo de ingreso"
+  },
+  "SecondSurname": {
+    "label": "Segundo apellido"
+  },
+  "SellerIdentification": {
+    "label": "Código del vendedor"
+  },
+  "SendEmail": {
+    "label": "Enviar correo al cliente",
+    "help": "Si Factus envía el documento al correo del cliente. Elige «No» si el envío lo haces por tu cuenta."
+  },
+  "ServiceBonus": {
+    "label": "Primas"
+  },
+  "SettlementPeriod": {
+    "label": "Período de liquidación"
+  },
+  "Severance": {
+    "label": "Indemnización"
+  },
+  "SeveranceFund": {
+    "label": "Cesantías"
+  },
+  "StandardCode": {
+    "label": "Estándar del código"
+  },
+  "StartDate": {
+    "label": "Fecha de inicio"
+  },
+  "StartTime": {
+    "label": "Hora de inicio"
+  },
+  "Status": {
+    "label": "Estado",
+    "help": "1 muestra los documentos validados por la DIAN y 0 los que están pendientes por validar."
+  },
+  "SupplementaryHealthPlan": {
+    "label": "Plan complementario"
+  },
+  "SupportDocumentNumber": {
+    "label": "Número del documento soporte"
+  },
+  "Surnames": {
+    "label": "Apellidos"
+  },
+  "SustenanceSupport": {
+    "label": "Apoyo de sostenimiento"
+  },
+  "TaxAmount": {
+    "label": "Valor del impuesto"
+  },
+  "TaxableAmount": {
+    "label": "Base gravable"
+  },
+  "Taxes": {
+    "label": "Impuestos"
+  },
+  "TechnicalKey": {
+    "label": "Clave técnica"
+  },
+  "Telework": {
+    "label": "Teletrabajo"
+  },
+  "ThirdPartyDeduction": {
+    "label": "Pagos a terceros"
+  },
+  "ThirdPartyPayment": {
+    "label": "Pagos de terceros"
+  },
+  "To": {
+    "label": "Hasta"
+  },
+  "Total": {
+    "label": "Total"
+  },
+  "TrackId": {
+    "label": "CUFE de la factura"
+  },
+  "TradeName": {
+    "label": "Nombre comercial",
+    "help": "Nombre con el que se conoce el negocio, si es distinto de la razón social."
+  },
+  "TransportationAllowance": {
+    "label": "Auxilio de transporte"
+  },
+  "Tribute": {
+    "label": "Tributo"
+  },
+  "TributeCode": {
+    "label": "Tributo",
+    "help": "Tributo del que es responsable. ZZ significa que no aplica."
+  },
+  "Type": {
+    "label": "Moneda"
+  },
+  "UnionDues": {
+    "label": "Sindicatos"
+  },
+  "UnitMeasure": {
+    "label": "Unidad de medida"
+  },
+  "UnitMeasureCode": {
+    "label": "Unidad de medida"
+  },
+  "UpdateNumberingRangeConsecutiveRequest.Current": {
+    "help": "Nuevo valor del consecutivo del rango."
+  },
+  "UpdatedAt": {
+    "label": "Actualizado"
+  },
+  "Vacation": {
+    "label": "Vacaciones"
+  },
+  "ValidatedAt": {
+    "label": "Fecha de validación"
+  },
+  "Value": {
+    "label": "Valor"
+  },
+  "VoluntaryPensionContribution": {
+    "label": "Pensión voluntaria"
+  },
+  "WithholdingTax": {
+    "label": "Retención en la fuente"
+  },
+  "WithholdingTaxes": {
+    "label": "Autorretenciones"
+  },
+  "WithoutContractCode": {
+    "label": "Causal sin contrato"
+  },
+  "Worker": {
+    "label": "Trabajador"
+  },
+  "WorkerSubtype": {
+    "label": "Subtipo de trabajador"
+  },
+  "WorkerTypeCode": {
+    "label": "Tipo de trabajador"
+  },
+  "Year": {
+    "label": "Año"
+  }
+}

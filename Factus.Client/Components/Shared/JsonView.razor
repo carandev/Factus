@@ -1,0 +1,12 @@
+<div class="stack">
+    <div><CopyButton Value="@_formatted" Label="Copiar" CopiedLabel="Copiado" /></div>
+    <pre class="json">@_formatted</pre>
+</div>
+
+@code {
+    private string _formatted = string.Empty;
+
+    [Parameter, EditorRequired] public string? Text { get; set; }
+
+    protected override void OnParametersSet() => _formatted = SdkJson.Format(Text);
+}

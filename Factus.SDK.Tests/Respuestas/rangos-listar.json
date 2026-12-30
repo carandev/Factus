@@ -1,0 +1,47 @@
+{
+  "status": "texto-status",
+  "message": "texto-message",
+  "data": {
+    "data": [
+      {
+        "id": 7,
+        "document": "texto-document",
+        "prefix": "texto-prefix",
+        "from": 7,
+        "to": 7,
+        "current": 7,
+        "resolution_number": "texto-resolution_number",
+        "start_date": "01-12-2026",
+        "end_date": "01-12-2026",
+        "technical_key": "texto-technical_key",
+        "is_expired": false,
+        "is_active": true,
+        "is_external": false,
+        "deleted_at": null,
+        "created_at": "01-12-2026",
+        "updated_at": "01-12-2026"
+      }
+    ],
+    "pagination": {
+      "total": 7,
+      "per_page": 7,
+      "current_page": 7,
+      "last_page": 7,
+      "from": 7,
+      "to": 7,
+      "links": [
+        {
+          "url": null,
+          "label": "texto-label",
+          "active": false
+        },
+        {
+          "url": "texto-url",
+          "label": 7,
+          "active": true,
+          "page": 7
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,132 @@
+@* Resultado de una operación: lo que devuelve el SDK junto a lo que viajó por la red. *@
+
+<Card>
+    <div class="stack">
+        <div class="row">
+            @if (Result.Trace is { } trace)
+            {
+                <Badge Variant="trace.IsSuccess ? BadgeVariant.Success : BadgeVariant.Error">@trace.StatusCode</Badge>
+                <span class="mono grow">@trace.Method @trace.Url</span>
+                <span class="muted">@trace.Elapsed.TotalMilliseconds.ToString("N0") ms</span>
+            }
+            else
+            {
+                <Badge Variant="Result.IsSuccess ? BadgeVariant.Success : BadgeVariant.Error">@(Result.IsSuccess ? "OK" : "Error")</Badge>
+                <span class="mono grow">@Operation.SdkCall</span>
+            }
+        </div>
+
+        @if (!Result.IsSuccess)
+        {
+            <Alert Tone="AlertTone.Danger" Title="@(Result.Trace is { IsSuccess: true } ? "El SDK no pudo leer la respuesta" : "La operación no se completó")">
+                <ul class="plain-list">
+                    @foreach (var message in _errors)
+                    {
+                        <li>@message</li>
+                    }
+                </ul>
+            </Alert>
+        }
+
+        @if (_links.Count > 0)
+        {
+            <DocumentActions Links="_links" />
+        }
+
+        <Tabs>
+            <TabItem Title="Resultado">
+                @if (_file is not null)
+                {
+                    <FileView File="_file" />
+                }
+                else if (_list is not null)
+                {
+                    <div class="stack">
+                        <ItemsTable Items="_list.Items" OnSelect="OnSelect" />
+                        @if (_list.Pagination is { Total: > 0 } pagination && PageChanged.HasDelegate)
+                        {
+                            <Pagination Page="pagination.CurrentPage" PageSize="Math.Max(1, pagination.PerPage)" TotalCount="pagination.Total" PageChanged="PageChanged" />
+                        }
+                    </div>
+                }
+                else if (Result.Value is FactusEmailContentResponse { Data: { } email })
+                {
+                    <div class="stack">
+                        <p><strong>@email.Subject</strong></p>
+                        @if (email.AttachedDocument.Length > 0)
+                        {
+                            <FileView File="@(new ResponseFile("adjunto.zip", "application/zip", email.AttachedDocument))" />
+                        }
+                    </div>
+                }
+                else if (Result.Value is not null)
+                {
+                    <ObjectView Value="Result.Value" />
+                }
+                else
+                {
+                    <p class="muted">El SDK no devolvió datos.</p>
+                }
+            </TabItem>
+            @if (Result.Trace is { } http)
+            {
+                <TabItem Title="Respuesta JSON">
+                    <JsonView Text="@http.ResponseBody" />
+                </TabItem>
+                @if (http.RequestBody is not null)
+                {
+                    <TabItem Title="Petición JSON">
+                        <JsonView Text="@http.RequestBody" />
+                    </TabItem>
+                }
+            }
+            <TabItem Title="@($"Diferencias con el SDK ({Result.Differences.Count})")">
+                @if (Result.Trace is not { IsSuccess: true })
+                {
+                    <p class="muted">Solo se comparan las respuestas exitosas.</p>
+                }
+                else if (Result.Differences.Count == 0)
+                {
+                    <p class="muted">Todos los campos recibidos están en el SDK con el tipo correcto.</p>
+                }
+                else
+                {
+                    <ul class="plain-list">
+                        @foreach (var difference in Result.Differences)
+                        {
+                            <li><span class="mono">@difference.Path</span>: @difference.Problem</li>
+                        }
+                    </ul>
+                }
+            </TabItem>
+        </Tabs>
+    </div>
+</Card>
+
+@code {
+    private IReadOnlyList<string> _errors = [];
+    private IReadOnlyList<DocumentLink> _links = [];
+    private ResponseFile? _file;
+    private ListPage? _list;
+
+    [Parameter, EditorRequired] public ApiModule Module { get; set; } = null!;
+    [Parameter, EditorRequired] public Operation Operation { get; set; } = null!;
+    [Parameter, EditorRequired] public OperationResult Result { get; set; } = null!;
+    [Parameter] public EventCallback<int> PageChanged { get; set; }
+    [Parameter] public EventCallback<object> OnSelect { get; set; }
+
+    protected override void OnParametersSet()
+    {
+        _file = ResponseReader.AsFile(Result.Value);
+        _list = ResponseReader.AsList(Result.Value);
+        _links = Result.IsSuccess ? DocumentLinks.For(Module, ResponseReader.AsDocument(Result.Value), Operation.Slug) : [];
+        _errors = [];
+
+        if (Result.IsSuccess)
+            return;
+
+        _errors = Result.Trace is { IsSuccess: false } trace ? ResponseReader.ErrorMessages(trace.ResponseBody) : [];
+        if (_errors.Count == 0)
+            _errors = [Result.Error ?? "Factus no explicó el motivo."];
+    }
+}

@@ -1,0 +1,74 @@
+@inherits LayoutComponentBase
+@implements IDisposable
+@inject FactusSession Session
+
+@if (_restoring)
+{
+    <div class="app-loading"><LoadingSpinner /></div>
+}
+else if (!Session.IsConnected)
+{
+    <LoginForm />
+}
+else
+{
+    <AppShell>
+        <Brand>
+            <a class="app-brand" href="/">Factus SDK</a>
+        </Brand>
+        <Sidebar>
+            <SidebarNav Class="app-nav">
+                <SidebarNavItem Href="/" Match="NavLinkMatch.All">Inicio</SidebarNavItem>
+                @foreach (var group in Catalog.Groups)
+                {
+                    <SidebarNavSection Title="@group.Title">
+                        @foreach (var module in group.Modules)
+                        {
+                            <SidebarNavItem Href="@($"/{module.Slug}")">@module.Title</SidebarNavItem>
+                        }
+                    </SidebarNavSection>
+                }
+            </SidebarNav>
+        </Sidebar>
+        <Context>
+            <EnvironmentBadge />
+        </Context>
+        <TopBar>
+            <ThemeToggle Label="Cambiar tema" />
+        </TopBar>
+        <UserMenu>
+            <Button Variant="ButtonVariant.Outline" Size="ButtonSize.Small" title="@Session.Username" OnClick="Session.DisconnectAsync">Salir</Button>
+        </UserMenu>
+        <Body>
+            <ErrorBoundary @ref="_boundary">
+                <ChildContent>@Body</ChildContent>
+                <ErrorContent>
+                    <Alert Tone="AlertTone.Danger" Title="La página falló">@context.Message</Alert>
+                </ErrorContent>
+            </ErrorBoundary>
+        </Body>
+    </AppShell>
+}
+
+@code {
+    private bool _restoring = true;
+    private ErrorBoundary? _boundary;
+
+    protected override void OnInitialized() => Session.Changed += Refresh;
+
+    protected override void OnParametersSet() => _boundary?.Recover();
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender)
+            return;
+
+        await Session.TryRestoreAsync();
+        _restoring = false;
+        StateHasChanged();
+    }
+
+    private void Refresh() => InvokeAsync(StateHasChanged);
+
+    public void Dispose() => Session.Changed -= Refresh;
+}

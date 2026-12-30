@@ -1,0 +1,67 @@
+{
+  "status": "texto-status",
+  "message": "texto-message",
+  "data": {
+    "data": [
+      {
+        "id": "texto-id",
+        "number": "texto-number",
+        "issue_date": "01-12-2026",
+        "issue_time": "10:00:00",
+        "cufe": "texto-cufe",
+        "provider": {
+          "nit": "texto-nit",
+          "dv": "texto-dv",
+          "name": "texto-name",
+          "identification_document": {
+            "code": "texto-code",
+            "name": "texto-name"
+          }
+        },
+        "payment_details": [
+          {
+            "payment_form": {
+              "code": "texto-code",
+              "name": "texto-name"
+            },
+            "payment_method": {
+              "code": "texto-code",
+              "name": "texto-name"
+            },
+            "reference_code": "texto-reference_code",
+            "due_date": "01-12-2026"
+          }
+        ],
+        "claim_concept": {
+          "code": "texto-code",
+          "name": "texto-name"
+        },
+        "is_negotiable_instrument": 1,
+        "has_claim": 1,
+        "total": "100.00",
+        "created_at": "01-12-2026"
+      }
+    ],
+    "pagination": {
+      "total": 7,
+      "per_page": 7,
+      "current_page": 7,
+      "last_page": 7,
+      "from": 7,
+      "to": 7,
+      "links": [
+        {
+          "url": null,
+          "label": "texto-label",
+          "active": false
+        },
+        {
+          "url": "texto-url",
+          "label": 7,
+          "active": true,
+          "page": 7
+        }
+      ]
+    }
+  }
+}

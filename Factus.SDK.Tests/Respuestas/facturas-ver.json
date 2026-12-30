@@ -1,0 +1,256 @@
+{
+  "status": "texto-status",
+  "message": "texto-message",
+  "data": {
+    "reference_code": "texto-reference_code",
+    "number": "texto-number",
+    "document_type": {
+      "code": "texto-code",
+      "name": "texto-name"
+    },
+    "operation_type": {
+      "code": "texto-code",
+      "name": "texto-name"
+    },
+    "order_reference": null,
+    "billing_period": {
+      "start_date": "01-12-2026",
+      "start_time": "10:00:00",
+      "end_date": "01-12-2026",
+      "end_time": "10:00:00"
+    },
+    "payment_details": [
+      {
+        "payment_form": {
+          "code": "texto-code",
+          "name": "texto-name"
+        },
+        "payment_method": {
+          "code": "texto-code",
+          "name": "texto-name"
+        },
+        "reference_code": "texto-reference_code",
+        "amount": "100.00",
+        "due_date": "01-12-2026"
+      }
+    ],
+    "send_email": false,
+    "has_claim": false,
+    "is_negotiable_instrument": false,
+    "is_validated": false,
+    "validated_at": "01-12-2026",
+    "errors": {
+      "RUT01": "Regla: RUT01, Notificación: mensaje de prueba"
+    },
+    "observation": "texto-observation",
+    "created_at": "01-12-2026",
+    "numbering_range": {
+      "prefix": "texto-prefix",
+      "from": 7,
+      "to": 7,
+      "resolution_number": "texto-resolution_number",
+      "start_date": "01-12-2026",
+      "end_date": "01-12-2026",
+      "months": 7
+    },
+    "health": {
+      "provider_code": "texto-provider_code",
+      "payment_method": {
+        "code": "texto-code",
+        "name": "texto-name"
+      },
+      "coverage": {
+        "code": "texto-code",
+        "name": "texto-name"
+      },
+      "without_contract": {
+        "code": "texto-code",
+        "name": "texto-name"
+      },
+      "contract_number": "texto-contract_number",
+      "policy_number": null
+    },
+    "beneficiary": null,
+    "company": {
+      "url_logo": "texto-url_logo",
+      "nit": "texto-nit",
+      "dv": "texto-dv",
+      "economic_activity": "texto-economic_activity",
+      "establishment": {
+        "name": "texto-name",
+        "address": "texto-address",
+        "phone_number": "texto-phone_number",
+        "email": "texto-email",
+        "municipality": {
+          "code": "texto-code",
+          "name": "texto-name",
+          "department": {
+            "code": "texto-code",
+            "name": "texto-name"
+          }
+        }
+      }
+    },
+    "customer": {
+      "identification_document": {
+        "code": "texto-code",
+        "name": "texto-name"
+      },
+      "identification": "texto-identification",
+      "dv": "texto-dv",
+      "graphic_representation_name": "texto-graphic_representation_name",
+      "trade_name": null,
+      "company": "texto-company",
+      "names": "texto-names",
+      "address": "texto-address",
+      "email": "texto-email",
+      "phone": "texto-phone",
+      "legal_organization": {
+        "code": "texto-code",
+        "name": "texto-name"
+      },
+      "tribute": {
+        "code": "texto-code",
+        "name": "texto-name"
+      },
+      "responsibilities": [
+        {
+          "code": "texto-code",
+          "name": "texto-name"
+        }
+      ],
+      "country": {
+        "code": "texto-code",
+        "name": "texto-name"
+      },
+      "municipality": {
+        "code": "texto-code",
+        "name": "texto-name",
+        "department": {
+          "code": "texto-code",
+          "name": "texto-name"
+        }
+      }
+    },
+    "items": [
+      {
+        "scheme_id": {
+          "code": "texto-code",
+          "name": "texto-name"
+        },
+        "collection_concept": null,
+        "note": "texto-note",
+        "mandate": null,
+        "additional_properties": [],
+        "code_reference": "texto-code_reference",
+        "name": "texto-name",
+        "quantity": "100.00",
+        "unit_measure": {
+          "code": "texto-code",
+          "name": "texto-name"
+        },
+        "standard_code": {
+          "code": "texto-code",
+          "name": "texto-name"
+        },
+        "discount_rate": "100.00",
+        "discount": "100.00",
+        "gross_value": "100.00",
+        "taxes": [
+          {
+            "tribute": {
+              "code": "texto-code",
+              "name": "texto-name"
+            },
+            "is_excluded": true,
+            "rates": [
+              {
+                "taxable_amount": "100.00",
+                "tax_amount": "100.00",
+                "rate": "100.00"
+              }
+            ]
+          }
+        ],
+        "withholding_taxes": [
+          {
+            "tribute_code": "texto-tribute_code",
+            "name": "texto-name",
+            "value": "100.00",
+            "rates": [
+              {
+                "code": "texto-code",
+                "name": "texto-name",
+                "rate": "100.00"
+              }
+            ]
+          }
+        ],
+        "price": "100.00",
+        "commercial_sample": null,
+        "seller_identification": null,
+        "brand_names": [],
+        "model_names": [],
+        "total": "100.00"
+      }
+    ],
+    "prepayment_details": [],
+    "allowance_charges": [],
+    "taxes": [
+      {
+        "tribute": {
+          "code": "texto-code",
+          "name": "texto-name"
+        },
+        "is_excluded": true,
+        "rates": [
+          {
+            "taxable_amount": "100.00",
+            "tax_amount": "100.00",
+            "rate": "100.00"
+          }
+        ]
+      }
+    ],
+    "withholding_taxes": [
+      {
+        "tribute_code": "texto-tribute_code",
+        "name": "texto-name",
+        "value": "100.00"
+      }
+    ],
+    "totals": {
+      "prepayment_amount": "100.00",
+      "gross_amount": "100.00",
+      "taxable_amount": "100.00",
+      "tax_amount": "100.00",
+      "surcharge_amount": "100.00",
+      "total": "100.00"
+    },
+    "currency": null,
+    "related_documents": [],
+    "related_notes": {
+      "credit_notes": [
+        {
+          "id": 7,
+          "number": "texto-number",
+          "validated": "texto-validated",
+          "note_url": "texto-note_url"
+        }
+      ],
+      "debit_notes": [
+        {
+          "id": 7,
+          "number": "texto-number",
+          "validated": "texto-validated",
+          "note_url": "texto-note_url"
+        }
+      ]
+    },
+    "cufe": "texto-cufe",
+    "links": {
+      "qr": "texto-qr",
+      "public_url": "texto-public_url"
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "cufe": "7405708d7165b7669e65b6b9564493e65b3ea2f46cd42a9b72e1428c8114228ae2a12cb5213b26b7afda7f944943550d",
+  "number": "SETP990001359",
+  "reference_code": "FV-2026-0001",
+  "document": "01",
+  "operation_type": "10",
+  "observation": "Factura emitida en sistema externo.",
+  "payment_details": [
+    {
+      "payment_form": "1",
+      "payment_method_code": "10",
+      "reference_code": "FV-2026-0001",
+      "amount": "10000.00"
+    }
+  ],
+  "customer": {
+    "legal_organization_code": "2",
+    "identification_document_code": "13",
+    "identification": "222222222222",
+    "tribute_code": "ZZ",
+    "names": "Consumidor final",
+    "address": "Barrio Centro",
+    "country_code": "CO",
+    "municipality_code": "68679"
+  },
+  "items": [
+    {
+      "code_reference": "tna-001",
+      "name": "Antena portátil wifi",
+      "quantity": "1.00",
+      "price": "8403.36",
+      "discount_rate": "0.00",
+      "unit_measure_code": "94",
+      "standard_code": "999",
+      "taxes": [
+        {
+          "code": "01",
+          "rate": "19.00"
+        }
+      ],
+      "withholding_taxes": []
+    }
+  ],
+  "send_email": false
+}

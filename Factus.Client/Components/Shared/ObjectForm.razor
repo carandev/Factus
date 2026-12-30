@@ -1,0 +1,225 @@
+@* Formulario de cualquier modelo del SDK, armado a partir de sus propiedades. *@
+
+<div class="stack">
+    @if (_main.Length > 0)
+    {
+        <FormGrid Columns="Columns">
+            @foreach (var property in _main)
+            {
+                <ScalarField @key="property.Name" Property="property" Model="Model" ParentProperty="@ParentProperty" />
+            }
+        </FormGrid>
+    }
+
+    @if (_more.Length > 0)
+    {
+        <details class="more">
+            <summary>Más campos opcionales (@_more.Length)</summary>
+            <FormGrid Columns="Columns">
+                @foreach (var property in _more)
+                {
+                    <ScalarField @key="property.Name" Property="property" Model="Model" ParentProperty="@ParentProperty" />
+                }
+            </FormGrid>
+        </details>
+    }
+
+    @foreach (var property in _nested.Where(p => !IsAbsent(p)))
+    {
+        var value = property.GetValue(Model);
+        var itemType = ModelTypes.ListItemType(property.PropertyType);
+        var label = FieldHelp.Label(property);
+
+        <section class="nested" @key="property.Name">
+            <header class="nested-header">
+                <h3>@label@if (IsMandatoryList(property)) { <span class="required" title="Obligatorio">*</span> }</h3>
+                <FieldTip Label="@label" Text="@FieldHelp.Help(property)" Field="@SdkJson.NameOf(property)" />
+                <span class="grow-any"></span>
+                @if (itemType is not null)
+                {
+                    <Button Variant="ButtonVariant.Outline" Size="ButtonSize.Small" aria-label="@($"Agregar {FieldHelp.ItemLabel(property).ToLowerInvariant()} en {label}")" OnClick="() => Add(property)">Agregar</Button>
+                }
+                else if (!PropertyDocs.IsRequired(property))
+                {
+                    <Button Variant="ButtonVariant.Ghost" Size="ButtonSize.Small" aria-label="@($"Quitar {label}")" OnClick="() => property.SetValue(Model, null)">Quitar</Button>
+                }
+            </header>
+
+            @if (value is System.Collections.IList list && itemType is not null)
+            {
+                @if (list.Count == 0)
+                {
+                    <p class="muted">Todavía no hay registros.</p>
+                }
+
+                @for (var i = 0; i < list.Count; i++)
+                {
+                    var index = i;
+                    var title = $"{FieldHelp.ItemLabel(property)} {index + 1}";
+
+                    @if (itemType == typeof(string))
+                    {
+                        <div class="string-item" @key="index">
+                            <TextInput Label="@title" KeepCase="true" Type="@(property.Name == "PaymentDates" ? "date" : "text")" Value="@((string?)list[index])" ValueChanged="text => list[index] = text ?? string.Empty" />
+                            <Button Variant="ButtonVariant.Ghost" Size="ButtonSize.Small" aria-label="@($"Quitar {title}")" OnClick="() => Remove(property, list, index)">Quitar</Button>
+                        </div>
+                    }
+                    else
+                    {
+                        var item = list[index]!;
+                        var open = list.Count == 1 || !IsLarge(itemType) || _expanded.Contains(item);
+
+                        <div class="nested-item" @key="item">
+                            <div class="nested-item-header">
+                                @if (list.Count > 1 && IsLarge(itemType))
+                                {
+                                    <button type="button" class="item-toggle" aria-expanded="@(open ? "true" : "false")" @onclick="() => Toggle(item)">
+                                        <strong>@title</strong> <span class="muted">@ItemName(item)</span>
+                                    </button>
+                                }
+                                else
+                                {
+                                    <strong class="grow-any">@title</strong>
+                                }
+                                <Button Variant="ButtonVariant.Ghost" Size="ButtonSize.Small" aria-label="@($"Quitar {title}")" OnClick="() => Remove(property, list, index)">Quitar</Button>
+                            </div>
+                            @if (open)
+                            {
+                                <ObjectForm Model="item" ParentProperty="@property.Name" Columns="Columns" />
+                            }
+                        </div>
+                    }
+                }
+            }
+            else if (value is not null && itemType is null)
+            {
+                <ObjectForm @key="value" Model="value" ParentProperty="@property.Name" Columns="Columns" />
+            }
+        </section>
+    }
+
+    @if (_nested.Any(IsAbsent))
+    {
+        <div class="add-group">
+            <p class="muted">Agregar, si lo necesitas:</p>
+            <div class="add-list">
+                @foreach (var property in _nested.Where(IsAbsent))
+                {
+                    var label = FieldHelp.Label(property);
+
+                    <span class="add-chip" @key="property.Name">
+                        <button type="button" @onclick="() => Add(property)">+ @label</button>
+                        <FieldTip Label="@label" Text="@FieldHelp.Help(property)" Field="@SdkJson.NameOf(property)" />
+                    </span>
+                }
+            </div>
+        </div>
+    }
+</div>
+
+@code {
+    private const int MinimumHidden = 3;
+
+    // Opcionales para el SDK, pero obligatorios según otro campo o casi siempre necesarios.
+    private static readonly HashSet<string> AlwaysVisible =
+        ["Names", "Company", "Email", "BillNumber", "NumberingRangeId", "DueDate", "Rate", "ContractNumber", "WithoutContractCode", "CashRoundingAmount"];
+
+    private readonly HashSet<object> _expanded = new(ReferenceEqualityComparer.Instance);
+    private PropertyInfo[] _main = [];
+    private PropertyInfo[] _more = [];
+    private PropertyInfo[] _nested = [];
+    private object? _current;
+    private IReadOnlyList<PropertyInfo>? _currentProperties;
+
+    [Parameter, EditorRequired] public object Model { get; set; } = null!;
+
+    /// <summary>Propiedades que se muestran; todas si no se indica.</summary>
+    [Parameter] public IReadOnlyList<PropertyInfo>? Properties { get; set; }
+
+    [Parameter] public string? ParentProperty { get; set; }
+    [Parameter] public int Columns { get; set; } = 3;
+
+    /// <summary>Deja a la vista todos los campos opcionales, como en los filtros.</summary>
+    [Parameter] public bool ShowAll { get; set; }
+
+    protected override void OnParametersSet()
+    {
+        // El reparto se decide una sola vez: un campo no debe cambiar de sitio mientras se escribe.
+        if (ReferenceEquals(_current, Model) && ReferenceEquals(_currentProperties, Properties))
+            return;
+
+        _current = Model;
+        _currentProperties = Properties;
+
+        var properties = Properties ?? ModelFactory.EditableProperties(Model.GetType());
+        // La observación ocupa toda la fila: al final no deja huecos en la cuadrícula.
+        var scalars = properties.Where(p => ModelTypes.IsScalar(p.PropertyType)).OrderBy(p => p.Name == "Observation").ToArray();
+        _nested = [.. properties.Where(p => !ModelTypes.IsScalar(p.PropertyType))];
+
+        _main = [.. scalars.Where(p => PropertyDocs.IsRequired(p) || AlwaysVisible.Contains(p.Name) || p.GetValue(Model) is not (null or ""))];
+        _more = [.. scalars.Except(_main)];
+
+        if (ShowAll || _more.Length < MinimumHidden || _main.Length == 0)
+        {
+            _main = scalars;
+            _more = [];
+        }
+
+        _expanded.Clear();
+        foreach (var property in _nested)
+        {
+            if (property.GetValue(Model) is System.Collections.IList { Count: > 0 } list)
+                _expanded.Add(list[0]!);
+        }
+    }
+
+    // Dentro de un elemento, una lista no anulable y vacía (como las autorretenciones) sigue siendo opcional.
+    private bool IsMandatoryList(PropertyInfo property) =>
+        ParentProperty is null && PropertyDocs.IsRequired(property);
+
+    private bool IsAbsent(PropertyInfo property) =>
+        !IsMandatoryList(property) && property.GetValue(Model) is (null or System.Collections.ICollection { Count: 0 });
+
+    private static bool IsLarge(Type itemType) => ModelFactory.EditableProperties(itemType).Length > 6;
+
+    private static string? ItemName(object item) => item.GetType().GetProperty("Name")?.GetValue(item) as string;
+
+    private void Toggle(object item)
+    {
+        if (!_expanded.Remove(item))
+            _expanded.Add(item);
+    }
+
+    private void Add(PropertyInfo property)
+    {
+        if (ModelTypes.ListItemType(property.PropertyType) is not { } itemType)
+        {
+            property.SetValue(Model, ModelFactory.Create(property.PropertyType));
+            return;
+        }
+
+        if (property.GetValue(Model) is not System.Collections.IList list)
+        {
+            list = (System.Collections.IList)Activator.CreateInstance(property.PropertyType)!;
+            property.SetValue(Model, list);
+        }
+
+        var item = itemType == typeof(string) ? string.Empty : ModelFactory.Create(itemType);
+        list.Add(item);
+        _expanded.Clear();
+        _expanded.Add(item);
+    }
+
+    private void Remove(PropertyInfo property, System.Collections.IList list, int index)
+    {
+        list.RemoveAt(index);
+
+        // Siempre queda un elemento abierto para seguir trabajando.
+        if (list.Count > 0 && !list.Cast<object>().Any(_expanded.Contains))
+            _expanded.Add(list[Math.Min(index, list.Count - 1)]!);
+
+        // Una lista opcional vacía no se envía.
+        if (list.Count == 0 && !PropertyDocs.IsRequired(property))
+            property.SetValue(Model, null);
+    }
+}

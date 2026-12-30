@@ -1,0 +1,97 @@
+@page "/"
+@implements IDisposable
+@inject FactusSession Session
+
+<PageTitle>Inicio · Factus SDK</PageTitle>
+
+<div class="stack">
+    <PageHeader Title="Pruebas del SDK" Subtitle="@($"{Tested} de {Catalog.Operations.Count} operaciones probadas en esta sesión")">
+        <Actions>
+            @if (_sweep is null)
+            {
+                <Button OnClick="SweepAsync">Probar todas las consultas</Button>
+            }
+            else
+            {
+                <Button Variant="ButtonVariant.Outline" OnClick="() => _sweep.Cancel()">Detener</Button>
+            }
+        </Actions>
+    </PageHeader>
+
+    @if (_sweep is not null && _current is not null)
+    {
+        <Alert Tone="AlertTone.Info">Consultando @_current.SdkCall…</Alert>
+    }
+
+    <p class="muted">Las consultas usan los listados y el primer documento de cada uno. No crean, modifican ni eliminan nada. Verde: funcionó; amarillo: hay campos distintos a los del SDK; rojo: falló.</p>
+
+    @foreach (var group in Catalog.Groups)
+    {
+        <Card>
+            <div class="stack">
+                <h2>@group.Title</h2>
+                @foreach (var module in group.Modules)
+                {
+                    <section class="module" @key="module.Slug">
+                        <h3>@module.Title</h3>
+                        <div class="op-nav">
+                            @foreach (var operation in module.Operations)
+                            {
+                                Session.Results.TryGetValue(operation.Key, out var result);
+                                <a href="@operation.Href" class="@State(result)" title="@operation.Method.Name">
+                                    @operation.Title
+                                    @if (result is not null)
+                                    {
+                                        <span class="op-code">@(result.Trace?.StatusCode.ToString() ?? (result.IsSuccess ? "OK" : "Error"))@(result is { IsSuccess: false, Trace.IsSuccess: true } ? " · sin leer" : null)</span>
+                                    }
+                                </a>
+                            }
+                        </div>
+                        @foreach (var operation in module.Operations)
+                        {
+                            @if (Session.Results.TryGetValue(operation.Key, out var result) && result is { Trace.IsSuccess: true, Differences.Count: > 0 })
+                            {
+                                <p class="muted" @key="operation.Key">@operation.Title, diferencias: <span class="mono">@string.Join(", ", result.Differences.Select(d => d.Path))</span></p>
+                            }
+                        }
+                    </section>
+                }
+            </div>
+        </Card>
+    }
+</div>
+
+@code {
+    private CancellationTokenSource? _sweep;
+    private Operation? _current;
+
+    private int Tested => Session.Results.Count;
+
+    private static string? State(OperationResult? result) =>
+        result is null ? null : !result.IsSuccess ? "failed" : result.Differences.Count > 0 ? "warned" : "passed";
+
+    private async Task SweepAsync()
+    {
+        using var sweep = _sweep = new CancellationTokenSource();
+
+        try
+        {
+            await QuerySweep.RunAsync(Session, operation =>
+            {
+                _current = operation;
+                StateHasChanged();
+            }, sweep.Token);
+        }
+        catch (OperationCanceledException) when (sweep.IsCancellationRequested)
+        {
+            // El usuario la detuvo o salió de la página.
+        }
+        finally
+        {
+            _sweep = null;
+            _current = null;
+        }
+    }
+
+    public void Dispose() => _sweep?.Cancel();
+}
