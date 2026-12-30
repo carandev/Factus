@@ -14,11 +14,12 @@ else
 {
     <AppShell>
         <Brand>
-            <a class="app-brand" href="/">Factus SDK</a>
+            <a class="app-brand" href="/pruebas">Factus SDK</a>
         </Brand>
         <Sidebar>
             <SidebarNav Class="app-nav">
-                <SidebarNavItem Href="/" Match="NavLinkMatch.All">Inicio</SidebarNavItem>
+                <SidebarNavItem Href="/pruebas" Match="NavLinkMatch.All">Inicio</SidebarNavItem>
+                <SidebarNavItem Href="/">Guía del SDK</SidebarNavItem>
                 @foreach (var group in Catalog.Groups)
                 {
                     <SidebarNavSection Title="@group.Title">

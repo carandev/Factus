@@ -1,4 +1,4 @@
-body { margin: 0; }
+body { background: var(--trazos-page); color: var(--trazos-text); margin: 0; }
 button, input, select, textarea { font: inherit; }
 
 .app-brand { font-family: var(--trazos-font-display); font-size: 1.35rem; color: inherit; text-decoration: none; }
@@ -122,3 +122,51 @@ td .mono, td.mono { overflow-wrap: normal; }
 
 .app-intro { border-top: 1px solid var(--trazos-border); font-size: .875rem; gap: .75rem; margin-top: 1.5rem; padding-top: 1.25rem; }
 .app-intro p { margin: 0; }
+
+/* Página de inicio y guía */
+.skip { background: var(--trazos-ink-solid); color: var(--trazos-page); left: 1rem; padding: .5rem 1rem; position: absolute; top: -4rem; z-index: 10; }
+.skip:focus { top: 1rem; }
+.site-header, .hero, .guide, .site-footer { box-sizing: border-box; margin: 0 auto; max-width: 76rem; padding-left: 1.5rem; padding-right: 1.5rem; }
+.site-header { align-items: center; display: flex; gap: 1rem; justify-content: space-between; padding-bottom: 1.25rem; padding-top: 1.25rem; }
+.site-header nav { align-items: center; display: flex; gap: 1.5rem; }
+.site-header .site-link { color: inherit; font-size: .9375rem; text-decoration: none; }
+.site-header .site-link:hover { text-decoration: underline; }
+.hero { align-items: center; display: grid; gap: 3rem; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); padding-bottom: 5rem; padding-top: 3.5rem; }
+.hero h1 { font-family: var(--trazos-font-display); font-size: clamp(2.1rem, 4.5vw, 3.25rem); font-weight: 400; line-height: 1.12; margin: 0; text-wrap: balance; }
+.hero-text { display: grid; gap: 1.5rem; }
+.hero-text .muted { color: var(--trazos-text-muted); }
+.hero-text p { margin: 0; max-width: 34rem; }
+.hero-text > p:not(.muted) { font-size: 1.125rem; line-height: 1.6; }
+.guide { border-top: 1px solid var(--trazos-border); display: grid; gap: 3.5rem; grid-template-columns: 12.5rem minmax(0, 46rem); padding-top: 3rem; }
+.guide-nav { align-self: start; display: grid; max-height: calc(100vh - 3rem); overflow-y: auto; position: sticky; top: 1.5rem; }
+.guide-nav a { border-left: 2px solid var(--trazos-border); color: var(--trazos-text-muted); font-size: .9375rem; padding: .4rem 1rem; text-decoration: none; }
+.guide-nav a:hover { border-color: var(--trazos-olive-strong); color: var(--trazos-text); }
+.guide-body { display: grid; gap: 4rem; min-width: 0; }
+.guide-body > section { display: grid; gap: 1rem; min-width: 0; scroll-margin-top: 1.5rem; }
+.guide-body h2 { font-family: var(--trazos-font-display); font-size: 1.75rem; font-weight: 400; margin: 0; }
+.guide-body p { line-height: 1.65; margin: 0; max-width: 40rem; }
+.guide-body p code { background: var(--trazos-hover); border-radius: .3rem; font: .875em ui-monospace, monospace; padding: .1em .35em; }
+.guide-body .try, .guide-end .site-link { color: var(--trazos-olive-text); }
+.try { font-weight: 600; justify-self: start; }
+.guide-end { border-top: 1px solid var(--trazos-border); padding-top: 2.5rem; }
+.guide-end .row { gap: 1.25rem; }
+.site-footer { align-items: center; color: var(--trazos-text-muted); display: flex; flex-wrap: wrap; font-size: .875rem; gap: .5rem 1.5rem; justify-content: space-between; padding-bottom: 2.5rem; padding-top: 4rem; }
+.site-footer p { margin: 0; }
+.site-footer a { color: inherit; }
+
+.code { min-width: 0; position: relative; }
+.code pre { background: #241c18; border-radius: .75rem; color: #f1e9dd; font: .8125rem/1.65 ui-monospace, monospace; margin: 0; overflow-x: auto; padding: 1.1rem 1.25rem; tab-size: 4; }
+.code pre:focus-visible { outline: 2px solid var(--trazos-focus); outline-offset: 2px; }
+.code-c { color: #b5a598; }
+.code-s { color: #e8b86d; }
+.code-k { color: #8fcbab; }
+.code-copy { background: #3d332d; border: 0; border-radius: .4rem; color: #f1e9dd; cursor: pointer; font-size: .75rem; opacity: 0; padding: .35rem .6rem; position: absolute; right: .6rem; top: .6rem; }
+.code:hover .code-copy, .code-copy:focus-visible { opacity: 1; }
+@media (hover: none) { .code-copy { opacity: 1; } .code pre { padding-top: 2.75rem; } }
+
+@media (max-width: 900px) {
+    .hero { gap: 2rem; grid-template-columns: minmax(0, 1fr); padding-bottom: 3rem; padding-top: 1.5rem; }
+    .guide { gap: 2rem; grid-template-columns: minmax(0, 1fr); padding-top: 2rem; }
+    .guide-nav { display: flex; flex-wrap: wrap; gap: .4rem; position: static; }
+    .guide-nav a { border: 1px solid var(--trazos-border); border-radius: .5rem; padding: .35rem .7rem; }
+}

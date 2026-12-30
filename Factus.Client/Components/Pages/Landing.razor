@@ -1,0 +1,169 @@
+@page "/"
+@layout LandingLayout
+@* Página estática: no abre un circuito de Blazor hasta entrar al ambiente de pruebas. *@
+@attribute [ExcludeFromInteractiveRouting]
+
+<PageTitle>Factus.SDK · Facturación electrónica desde .NET</PageTitle>
+<HeadContent>
+    <meta name="description" content="SDK de .NET, gratuito y de código abierto, para emitir facturas, notas, documentos soporte y nómina electrónica con la API de Factus en Colombia." />
+</HeadContent>
+
+<a class="skip" href="#guia">Ir a la guía</a>
+
+<header class="site-header">
+    <a class="app-brand" href="/">Factus.SDK</a>
+    <nav aria-label="Principal">
+        <a class="site-link wide-only" href="@Repository">GitHub</a>
+        <a class="site-link wide-only" href="https://www.nuget.org/packages/Factus.SDK">NuGet</a>
+        <Button Href="/pruebas" Size="ButtonSize.Small">Ambiente de pruebas</Button>
+    </nav>
+</header>
+
+<main>
+    <section class="hero">
+        <div class="hero-text">
+            <h1>Facturación electrónica con Factus, desde .NET</h1>
+            <p>Emite facturas, notas, documentos soporte y nómina ante la DIAN con clases de C#. El SDK se encarga del token, los errores y las respuestas de la API.</p>
+            <div class="row">
+                <Button Href="/pruebas">Ir al ambiente de pruebas</Button>
+                <Button Href="#instalar" Variant="ButtonVariant.Outline">Ver la guía</Button>
+            </div>
+            <p class="muted">Gratuito, con licencia MIT. Para .NET 8 y .NET 10.</p>
+        </div>
+        <CodeSample Name="nota-credito" />
+    </section>
+
+    <div class="guide" id="guia">
+        <nav class="guide-nav" aria-label="Guía">
+            @foreach (var (id, title) in Sections)
+            {
+                <a href="#@id">@title</a>
+            }
+        </nav>
+
+        <div class="guide-body">
+            <Alert Tone="AlertTone.Info" Title="Versión beta">
+                Las notas, los documentos soporte y las consultas ya se probaron contra el sandbox de Factus. Falta probar allí una factura validada por la DIAN y la nómina.
+            </Alert>
+
+            <section id="instalar">
+                <h2>Instalar</h2>
+                <CodeSample Text="dotnet add package Factus.SDK --prerelease" />
+                <p>Necesitas cuatro datos que entrega Factus: client ID, client secret, usuario y contraseña. Guárdalos fuera del código:</p>
+                <CodeSample Text="@Secrets" />
+                <p>Regístralo una vez y pide <code>IFactusClient</code> donde lo necesites. Todos los ejemplos de esta guía lo llaman <code>factus</code>.</p>
+                <CodeSample Name="configurar" />
+            </section>
+
+            <section id="factura">
+                <h2>Factura</h2>
+                <p>Indica cómo te pagan, quién compra y qué vendes. Factus la envía a la DIAN y devuelve el número y el CUFE.</p>
+                <CodeSample Name="factura" />
+                <p>Si tienes varios rangos de numeración activos, indica cuál usar en <code>NumberingRangeId</code>.</p>
+                <a class="try" href="/facturas/crear">Probar una factura</a>
+            </section>
+
+            <section id="nota-credito">
+                <h2>Nota crédito</h2>
+                <p>Anula una factura o reduce su valor: devoluciones, descuentos y ajustes de precio.</p>
+                <CodeSample Name="nota-credito" />
+                <a class="try" href="/notas-credito/crear">Probar una nota crédito</a>
+            </section>
+
+            <section id="nota-debito">
+                <h2>Nota débito</h2>
+                <p>Aumenta el valor de una factura ya emitida, por ejemplo para cobrar intereses o gastos.</p>
+                <CodeSample Name="nota-debito" />
+                <a class="try" href="/notas-debito/crear">Probar una nota débito</a>
+            </section>
+
+            <section id="documento-soporte">
+                <h2>Documento soporte</h2>
+                <p>Lo emites tú cuando le compras a alguien que no está obligado a facturar. Por eso lleva un proveedor en lugar de un cliente.</p>
+                <CodeSample Name="documento-soporte" />
+                <p>Para corregirlo o anularlo, usa una nota de ajuste:</p>
+                <CodeSample Name="nota-ajuste" />
+                <a class="try" href="/documentos-soporte/crear">Probar un documento soporte</a>
+            </section>
+
+            <section id="nomina">
+                <h2>Nómina electrónica</h2>
+                <p>Se envía un documento por trabajador y periodo, con lo que devengó y lo que se le dedujo.</p>
+                <CodeSample Name="nomina" />
+                <a class="try" href="/nominas/crear">Probar una nómina</a>
+            </section>
+
+            <section id="consultar">
+                <h2>Consultar y descargar</h2>
+                <p>Cada documento se puede buscar, consultar por número y descargar en PDF y XML.</p>
+                <CodeSample Name="descargar" />
+            </section>
+
+            <section id="recibidas">
+                <h2>Facturas recibidas</h2>
+                <p>Carga la factura de un proveedor con su CUFE e informa a la DIAN los eventos RADIAN: acuse de recibo, aceptación o reclamo.</p>
+                <CodeSample Name="recibidas" />
+                <a class="try" href="/recepcion/cargar">Probar la recepción</a>
+            </section>
+
+            <section id="errores">
+                <h2>Manejar errores</h2>
+                <p>Si Factus o la DIAN rechazan un documento, recibes una excepción con el motivo por campo o por regla.</p>
+                <CodeSample Name="errores" />
+                <p>El SDK reintenta las consultas que fallan por la red, pero nunca una creación. Si se corta la conexión al crear, busca el documento por su código de referencia antes de enviarlo otra vez.</p>
+            </section>
+
+            <section id="varias-empresas">
+                <h2>Varias empresas</h2>
+                <p>Si tu sistema factura para varias empresas, crea un cliente con las credenciales de cada una.</p>
+                <CodeSample Name="varias-empresas" />
+            </section>
+
+            <section id="produccion">
+                <h2>Pasar a producción</h2>
+                <p>El SDK usa el sandbox mientras no indiques lo contrario. Con esta línea, los documentos tienen validez ante la DIAN:</p>
+                <CodeSample Name="produccion" />
+            </section>
+
+            <section class="guide-end">
+                <h2>Pruébalo sin escribir código</h2>
+                <p>El ambiente de pruebas tiene un formulario para cada documento y muestra la llamada y la respuesta. Entras con tus credenciales de sandbox.</p>
+                <div class="row">
+                    <Button Href="/pruebas">Ir al ambiente de pruebas</Button>
+                    <a class="site-link" href="@($"{Repository}#readme")">Documentación completa</a>
+                </div>
+            </section>
+        </div>
+    </div>
+</main>
+
+<footer class="site-footer">
+    <p>Proyecto independiente y no oficial: no está afiliado a Factus.</p>
+    <a href="@Repository">Código en GitHub</a>
+</footer>
+
+@code {
+    private const string Repository = "https://github.com/carandev/Factus";
+
+    private const string Secrets = """
+        dotnet user-secrets set "Factus:ClientId" "..."
+        dotnet user-secrets set "Factus:ClientSecret" "..."
+        dotnet user-secrets set "Factus:Username" "..."
+        dotnet user-secrets set "Factus:Password" "..."
+        """;
+
+    private static readonly (string Id, string Title)[] Sections =
+    [
+        ("instalar", "Instalar"),
+        ("factura", "Factura"),
+        ("nota-credito", "Nota crédito"),
+        ("nota-debito", "Nota débito"),
+        ("documento-soporte", "Documento soporte"),
+        ("nomina", "Nómina electrónica"),
+        ("consultar", "Consultar y descargar"),
+        ("recibidas", "Facturas recibidas"),
+        ("errores", "Manejar errores"),
+        ("varias-empresas", "Varias empresas"),
+        ("produccion", "Pasar a producción")
+    ];
+}

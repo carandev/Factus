@@ -1,0 +1,16 @@
+<div class="code">
+    <button type="button" class="code-copy" data-copy>Copiar</button>
+    <pre tabindex="0"><code>@((MarkupString)GuideSnippets.Highlight(_code))</code></pre>
+</div>
+
+@code {
+    private string _code = string.Empty;
+
+    /// <summary>Región de Guia/Ejemplos.cs.</summary>
+    [Parameter] public string? Name { get; set; }
+
+    /// <summary>Código suelto, para los comandos de terminal.</summary>
+    [Parameter] public string? Text { get; set; }
+
+    protected override void OnParametersSet() => _code = Name is null ? Text ?? string.Empty : GuideSnippets.Code(Name);
+}

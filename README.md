@@ -210,7 +210,7 @@ builder.Services.AddHttpClient(ServiceCollectionExtensions.HttpClientName)
 ## Cliente de pruebas
 
 El repositorio incluye una aplicación Blazor con un formulario para cada documento. Sirve para probar el sandbox sin
-escribir código. Está disponible en [factus-sdk.carandev.me](https://factus-sdk.carandev.me) o en tu equipo:
+escribir código. Está disponible en [factus-sdk.carandev.me/pruebas](https://factus-sdk.carandev.me/pruebas) o en tu equipo:
 
 ```bash
 dotnet run --project Factus.Client

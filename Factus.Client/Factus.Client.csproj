@@ -16,6 +16,7 @@
 
   <ItemGroup>
     <Content Remove="Datos\**" />
+    <EmbeddedResource Include="Guia\Ejemplos.cs" LogicalName="guia.cs" />
     <EmbeddedResource Include="Datos\tablas.json" LogicalName="tablas.json" />
     <EmbeddedResource Include="Datos\campos.json" LogicalName="campos.json" />
     <EmbeddedResource Include="Datos\Ejemplos\*.json" LogicalName="ejemplos/%(Filename)%(Extension)" />

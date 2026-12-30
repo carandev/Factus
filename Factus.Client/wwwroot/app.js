@@ -82,3 +82,16 @@ window.factus = {
     addEventListener('scroll', hide, { capture: true, passive: true });
     addEventListener('resize', hide);
 })();
+
+document.addEventListener('click', async event => {
+    const button = event.target instanceof Element ? event.target.closest('[data-copy]') : null;
+    if (!button) return;
+
+    try {
+        await navigator.clipboard.writeText(button.parentElement.querySelector('code').textContent);
+        button.textContent = 'Copiado';
+    } catch {
+        button.textContent = 'No se pudo copiar';
+    }
+    setTimeout(() => button.textContent = 'Copiar', 2000);
+});
